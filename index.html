@@ -13,6 +13,45 @@ main{margin:0;padding:14px 2vw 40px}#view{max-width:1570px}aside{display:none;pa
 @media(max-width:1060px){.board section,.pulse{padding:10px}.top strong{display:none}.top h1{border:0;padding:0}.board .metrics{grid-template-columns:1fr 1fr}.strip .scene{width:43%}.pulses{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}.pulse b{font-size:12px;gap:4px}.pulse .tag{padding:3px}}
 @media(max-width:940px){.board{flex-wrap:wrap}.stack{flex:1 1 42%}.stack:nth-child(3){display:grid;gap:10px;grid-template-columns:1fr 1fr}.board .stack:nth-child(3) section{margin:0}.strip .extra{display:none}}
 @media(max-width:760px){main{padding:10px 12px 40px}.top{position:relative;padding-top:41px;gap:5px;flex-wrap:nowrap}.top h1{font-size:17px;margin:0;overflow-wrap:anywhere}.top .tools{gap:4px;flex:none}.top>.flex>button:first-child{position:absolute;top:0;left:0}.stamp{position:absolute;right:0;top:0}.stamp input{width:123px;font-size:12px}.top button{font-size:12px;padding:7px;gap:3px}.top strong{display:flex;position:absolute;left:42px;top:1px;font-size:17px}.custom span,.strip .scene,.strip .flex div+div{display:none}.strip{justify-content:space-between;gap:5px;padding:8px 10px}.strip b{font-size:16px}.strip small{font-size:11px}.strip .ring{width:45px;height:45px;padding:4px}.pulses{grid-template-columns:1fr 1fr;gap:7px}.pulse:last-child:nth-child(odd){grid-column:1/-1}.pulse em{font-size:16px}.board{display:grid;grid-template-columns:minmax(0,1fr)}.stack:nth-child(3){grid-template-columns:minmax(0,1fr)}.board .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.rank{font-size:12px;padding:7px 3px}.board .row{font-size:14px}}
+
+#studyStats,.sTools,.sGrid,.sLinks{display:grid;gap:12px}
+#studyStats{grid-template-columns:1.6fr repeat(4,1fr);background:#192f2b;color:white;border-radius:15px;padding:20px 24px;align-items:center}
+#studyStats small{color:#d4e3dc;font-size:12px}
+#studyStats b{display:block;font-size:23px;font-weight:600}
+#studyStats span{font-size:14px;color:#d4e3dc}
+#study progress{display:block;width:100%;height:7px;accent-color:#ed692e;margin:9px 0 0}
+.sTools{grid-template-columns:2fr 1fr 1fr auto;margin:14px 0}
+.sTools :is(input,select){margin:0;font-size:14px}
+.sGrid{grid-template-columns:minmax(260px,28%) minmax(0,1fr);align-items:start}
+#studyList{max-height:78vh;overflow:auto;position:sticky;top:10px;padding:10px}
+#studyList h3{font-size:12px;text-transform:uppercase;letter-spacing:.9px;color:#656961;margin:14px 9px 5px}
+#studyList button{width:100%;justify-content:space-between;text-align:left;font-size:14px;padding:10px}
+#studyList button.selected{background:#ffefe6;color:#a83d12;font-weight:650}
+#studyList small,#studyDetail small{white-space:nowrap}
+#studyDetail{padding:20px}
+#study article{padding:14px 0;border-bottom:1px solid var(--line)}
+#study label{display:flex;align-items:center;gap:11px;font-size:16px;font-weight:600;cursor:pointer;margin:0}
+#study input[type=checkbox]{margin:0;width:19px;height:19px;flex:none;accent-color:#257457;cursor:pointer}
+#study input:checked+span{color:#38765e;text-decoration:line-through}
+.sMeta{display:flex;justify-content:space-between;align-items:center;margin-left:30px;font-size:12px;color:#686b64}
+.sLinks{grid-template-columns:1fr 1fr;margin-left:30px;gap:8px}
+.sLinks a{padding:8px 10px;background:#f5f6f2;border-radius:8px;color:#374541;text-decoration:none;font-size:13px;overflow-wrap:anywhere}
+.sLinks a:hover{text-decoration:underline;background:#eef2ea}
+.sLinks span{font-size:12px;font-weight:650;color:#236449;margin-right:7px}
+.sLinks a:first-child span{color:#aa4018}
+#study summary{cursor:pointer;margin-top:14px;font-weight:600}
+#study details p{margin-top:8px}
+@media(max-width:800px){
+#studyStats,.sGrid,.sTools{grid-template-columns:1fr 1fr}
+#studyStats>div:first-child,.sGrid>*{grid-column:1/-1}
+#studyList{max-height:195px;position:static}
+#studyDetail{padding:12px}
+.sLinks{grid-template-columns:1fr}
+#studyStats{padding:15px}
+#studyStats b{font-size:19px}
+.sMeta{flex-wrap:wrap}
+}
+
 </style></head><body><aside id="nav"></aside><div id="shade" onclick="menu()"></div><main><div id="view"></div></main><dialog id="modal"></dialog>
 <script>
 const $=id=>document.getElementById(id), esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -63,7 +102,9 @@ function day(){return db.days[k]??=get()}
 function commit(){save();$('modal').close();render()}
 function menu(){let nav=$('nav');if(nav.classList.toggle('open'))nav.querySelector('button').focus();else document.querySelector('.top button').focus()}
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open'))menu()})
-function go(p,d=k){page=p;k=d;filter='';$('nav').classList.remove('open');$('modal').close();render();scrollTo(0,0)}
+function go(p,d=k){
+if(location.protocol.startsWith('http')&&(p===4||location.hash==='#learning'))history.replaceState(null,'',location.pathname+location.search+(p===4?'#learning':''))
+page=p;k=d;filter='';$('nav').classList.remove('open');$('modal').close();render();scrollTo(0,0)}
 function btn(t,fn,c='',a=''){return `<button type="button" class="${c}" onclick="${esc(fn)}" ${a?'aria-label="'+esc(a)+'"':''}>${t}</button>`}
 const plus=(txt,fn)=>btn(icon(11)+txt,fn,'primary'),tag=a=>`<span class="tag t${a%4}">${areas[a]}</span>`
 const panel=(i,title,body,action='')=>`<section><div class="bar"><h2>${icon(i)}${title}</h2>${action}</div>${body}</section>`
@@ -103,7 +144,7 @@ function home(){
  const stat=(label,n,cls='')=>'<div class="'+cls+'"><b>'+n+'</b><small>'+label+'</small></div>'
  const strip='<div class="strip">'+landscape+'<div class="flex"><div class="ring" style="--p:'+pct(d)+'%"><b>'+pct(d)+'%</b></div>'+stat(fmt(k,{weekday:'long'}),'Daily progress')+'</div>'+stat('80/20 done',top.filter(t=>t.done).length+' / '+top.length)+stat('Tasks done',a+' / '+d.tasks.length)+stat('Habits done',b+' / '+d.habits.length)+stat('Deep work',esc(d.m[2]||0)+' min','extra')+stat('Due now',due.length,'extra')+'</div>'
  function activity(id){let p=id-4,items=logs.filter(x=>x.page===p),mins=items.reduce((n,x)=>n+Number(x.min||0),0),pending=due.filter(x=>x.page===p).length
- return btn('<b><span class="tag t'+(p%4)+'">'+icon(p)+'</span>'+pages[p]+'</b><em>'+mins+' min'+(pending?' · '+pending+' due':'')+'</em><small>'+items.length+' entries · Last 7 days</small>','go('+p+')','pulse')}
+ return btn('<b><span class="tag t'+(p%4)+'">'+icon(p)+'</span>'+pages[p]+'</b><em>'+mins+' min'+(pending?' · '+pending+' due':'')+'</em><small>'+(p===4?tally(course)+' / '+course.length+' topics · ':'')+items.length+' entries · Last 7 days</small>','go('+p+')','pulse')}
  const cards=order().filter(i=>i>=8&&visible(i)).map(activity).join('')
  const line=(x,y)=>'<div class="pair"><span>'+x+'</span><b>'+y+'</b></div>',bar=n=>'<div class="thin"><div style="width:'+Math.min(100,Math.max(0,n))+'%"></div></div>'
  const focus=btn(db.highOnly?'Show all':'High only','db.highOnly=!db.highOnly;save();render()','link')
@@ -126,7 +167,7 @@ let action=page===11?plus('Add transaction','transaction()'):page===2?plus('Add 
 let stamp='<div class="stamp flex">'+btn(icon(13),'go(page,shift(k,-1))','','Previous day')+'<input type="date" aria-label="Select date" value="'+k+'" onchange="if(this.value)go(page,this.value)">'+btn(icon(14),'go(page,shift(k,1))','','Next day')+'</div>'
 let custom=page===0?btn(icon(10)+'<span>Customize</span>','customize()','outline custom','Customize home'):''
 $('view').innerHTML='<div class="top"><div class="flex">'+btn(icon(19),'menu()','outline','Open menu')+brand+'<h1>'+title+'<span class="hot">.</span></h1></div><div class="tools">'+custom+(k===today()?'':btn('Today','go(page,today())','outline jump'))+action+stamp+'</div></div>'+
-(page===0?home():page===1?planner():page===2?goals():page===3?historyView():page===9?insights():page===10?settings():page===11?financeView():growth())}
+(page===0?home():page===1?planner():page===2?goals():page===3?historyView():page===9?insights():page===10?settings():page===11?financeView():page===4?studyPage()+growth():growth());if(page===4)drawStudy()}
 function planner(){return week()+'<div class="grid"><div>'+plan()+'</div><div>'+panel(2,'Pick your 20%','<p>Choose up to three tasks that move a goal forward. Give them a time and a clear finish line. Leave the rest for later.</p>'+btn('Copy unfinished tasks to tomorrow','carry()','outline spaced'))+panel(1,'Next seven days',Array.from({length:7},(_,i)=>{let x=shift(k,i+1);return btn(fmt(x)+' · '+get(x).tasks.length+' tasks',"go(1,'"+x+"')",'grow spaced')}).join(''))+'</div></div>'}
 function carry(){let next=shift(k,1),d=db.days[next]??=get(next);for(let t of get().tasks)if(!t.done&&!d.tasks.some(v=>v.title===t.title))d.tasks.push({...t,focus:t.focus&&d.tasks.filter(v=>v.focus).length<3});k=next;commit()}
 function input(label,v='',type='text',attrs=''){return '<label>'+label+(type==='memo'?'<textarea '+attrs+'>'+esc(v)+'</textarea>':Array.isArray(type)?'<select>'+type.map((x,i)=>'<option value="'+i+'" '+(i==v?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select>':'<input type="'+type+'" value="'+esc(v)+'" '+attrs+'>')+'</label>'}
@@ -165,6 +206,7 @@ function settings(){return panel(10,'Personal space','<p>Progress counts tasks a
 function renameUser(){form('Display name',input('First name',db.name,'text',req),([n])=>db.name=n)}
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='ascent-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 async function restore(el){if(!el.files.length)return;let old=db;try{let b=JSON.parse(await el.files[0].text()),valid=x=>/^\d{4}-\d\d-\d\d$/.test(x)&&iso(date(x))===x
+if(b.study!==undefined&&(!b.study||typeof b.study!=='object'||Array.isArray(b.study)||!Object.values(b.study).every(valid)))throw Error()
 if(!financeValid(b.finance,valid)||!Array.isArray(b.logs)||!Array.isArray(b.goals)||!Array.isArray(b.habits)||typeof b.name!=='string'||!Object.keys(b.days).every(valid)||!Object.keys(b.reviews).every(valid)||!Object.values(b.days).every(d=>['tasks','habits','checks','journal','m'].every(q=>Array.isArray(d[q])))||!b.logs.every(l=>valid(l.date)&&Number.isInteger(l.page)&&kinds[l.page-4]?.[l.type]))throw Error()
 db=b;home();goals();insights();historyView();db=old
 if(confirm('Replace all local records with this backup?')){localStorage.setItem(key,JSON.stringify(b));db=b;go(0,today())}}catch{db=old;alert('Could not restore this file. Check the backup and available storage.')}el.value=''}
@@ -239,5 +281,1889 @@ function financeValid(f,valid){
  return f&&Array.isArray(f.items)&&Array.isArray(f.bills)&&f.plans&&typeof f.plans==='object'&&Object.values(f.plans).every(p=>p&&Array.isArray(p.limits)&&[p.cap,p.goal,...p.limits].every(n=>n===0||positive(n)))&&f.items.every(x=>valid(x.date)&&positive(x.n)&&typeof x.title==='string'&&cat(x)&&Number.isInteger(x.type)&&txTypes[x.type])&&f.bills.every(x=>positive(x.n)&&cat(x)&&typeof x.title==='string'&&valid(x.start+'-01')&&Number.isInteger(x.day)&&x.day>=1&&x.day<=31)
 }
 
+</script>
+<script>
+// Video ID, lecture title, reading URL and title. Entries are shared across related topics.
+const studySources = [
+  [
+    "fNk_zzaMoSs",
+    "Vectors | Chapter 1, Essence of linear algebra",
+    "https://mathworld.wolfram.com/Vector.html",
+    "Vector -- from Wolfram MathWorld"
+  ],
+  [
+    "YJfS4_m_0Z8",
+    "Linear Transformations and Matrices | The Essence of Linear Algebra, Chapter 3",
+    "https://mathworld.wolfram.com/Matrix.html",
+    "Matrix -- from Wolfram MathWorld"
+  ],
+  [
+    "YG15m2VwSjA",
+    "Visualizing the chain rule and product rule | Chapter 4, Essence of calculus",
+    "https://mathworld.wolfram.com/ChainRule.html",
+    "Chain Rule -- from Wolfram MathWorld"
+  ],
+  [
+    "gXbThCXjZFM",
+    "Singular Value Decomposition (SVD): Overview",
+    "https://mathworld.wolfram.com/SingularValueDecomposition.html",
+    "Singular Value Decomposition -- from Wolfram MathWorld"
+  ],
+  [
+    "f4ekifyijIg",
+    "Floating Point Numbers (Part1: Fp vs Fixed) - Computerphile",
+    "https://mathworld.wolfram.com/Floating-PointRepresentation.html",
+    "Floating-Point Representation -- from Wolfram MathWorld"
+  ],
+  [
+    "msHyYioAyNE",
+    "Stanford CS336 Language Modeling from Scratch | Spring 2025 | Lec. 2: Pytorch, Resource Accounting",
+    "https://arxiv.org/abs/2204.02311",
+    "PaLM: Scaling Language Modeling with Pathways"
+  ],
+  [
+    "9wCnvr7Xw4E",
+    "Bayes' Theorem, Clearly Explained!!!!",
+    "https://d2l.ai/chapter_preliminaries/probability.html",
+    "1.6  Probability and Statistics – Dive into Deep Learning"
+  ],
+  [
+    "SzZ6GpcfoQY",
+    "Calculating the Mean, Variance and Standard Deviation, Clearly Explained!!!",
+    "https://www.d2l.ai/chapter_appendix-mathematics-for-deep-learning/random-variables.html",
+    "22.6. Random Variables"
+  ],
+  [
+    "6ArSys5qHAU",
+    "Neural Networks Part 6: Cross Entropy",
+    "https://www.d2l.ai/chapter_linear-classification/softmax-regression-scratch.html",
+    "3.3  Softmax Regression Implementation – Dive into Deep Learning"
+  ],
+  [
+    "XepXtl9YKwc",
+    "Maximum Likelihood, clearly explained!!!",
+    "https://www.d2l.ai/chapter_appendix-mathematics-for-deep-learning/maximum-likelihood.html",
+    "22.7. Maximum Likelihood"
+  ],
+  [
+    "TqOeMYtOc1w",
+    "Confidence Intervals, Clearly Explained!!!",
+    "https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm",
+    "1.3.5.2. Confidence Limits for the Mean"
+  ],
+  [
+    "FkfDlOnQVvQ",
+    "Model Calibration - is your model ready for the real world? - Inbar Naor - PyCon Israel 2018",
+    "https://scikit-learn.org/stable/modules/calibration.html",
+    "1.16. Probability calibration"
+  ],
+  [
+    "sDv4f4s2SB8",
+    "Gradient Descent, Step-by-Step",
+    "https://www.d2l.ai/chapter_optimization/gd.html",
+    "9.1  Landscapes and Gradient Descent – Dive into Deep Learning"
+  ],
+  [
+    "tuU59-G1PgU",
+    "Adam Optimizer Explained in Detail | Deep Learning",
+    "https://d2l.ai/chapter_optimization/adam.html",
+    "9.5  Adam and AdamW – Dive into Deep Learning"
+  ],
+  [
+    "EIxxGpRHZHQ",
+    "Optimization Loss Landscapes Predictions | Stanford CS312 Quiz 2 Review with Tatsunori Hashimoto",
+    "https://d2l.ai/chapter_optimization/optimization-intro.html",
+    "9.1  Landscapes and Gradient Descent – Dive into Deep Learning"
+  ],
+  [
+    "sdRB7dRrJxQ",
+    "Learning-rate schedules: warmup, decay, cosine | Deep Learning, Lecture 9B",
+    "https://d2l.ai/chapter_optimization/lr-scheduler.html",
+    "9.7  Schedules – Dive into Deep Learning"
+  ],
+  [
+    "VuamhbEWEWA",
+    "Vanishing / Exploding Gradients",
+    "https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html",
+    "4.4  Numerical Stability and Initialization – Dive into Deep Learning"
+  ],
+  [
+    "FsAPt_9Bf3U",
+    "Python Tutorial: Decorators - Dynamically Alter The Functionality Of Your Functions",
+    "https://realpython.com/primer-on-python-decorators/",
+    "Primer on Python Decorators – Real Python"
+  ],
+  [
+    "QUT1VHiLmmI",
+    "Python NumPy Tutorial for Beginners",
+    "https://numpy.org/doc/stable/user/quickstart.html",
+    "NumPy quickstart"
+  ],
+  [
+    "8hly31xKli0",
+    "Algorithms and Data Structures Tutorial - Full Course for Beginners",
+    "https://www.w3schools.com/dsa/",
+    "DSA Tutorial"
+  ],
+  [
+    "DTxHyVn0ODg",
+    "POINTERS in C++",
+    "https://www.learncpp.com/cpp-tutorial/introduction-to-pointers/",
+    "12.7"
+  ],
+  [
+    "fKl2JW_qrso",
+    "Python Multiprocessing Tutorial: Run Code in Parallel Using the Multiprocessing Module",
+    "https://docs.python.org/3/library/multiprocessing.html",
+    "multiprocessing"
+  ],
+  [
+    "cBt7DveuuS0",
+    "pytest for Beginners #1 | Write Your First Automated Tests in Python",
+    "https://docs.pytest.org/en/latest/getting-started.html",
+    "Get Started - pytest documentation"
+  ],
+  [
+    "yIYKR4sgzI8",
+    "StatQuest: Logistic Regression",
+    "https://scikit-learn.org/stable/modules/linear_model.html",
+    "1.1. Linear Models"
+  ],
+  [
+    "J4Wdy0Wc_xQ",
+    "StatQuest: Random Forests Part 1 - Building, Using and Evaluating",
+    "https://scikit-learn.org/stable/modules/ensemble.html",
+    "1.11. Ensembles: Gradient boosting, random forests, bagging, voting, stacking"
+  ],
+  [
+    "FgakZw6K1QQ",
+    "StatQuest: Principal Component Analysis (PCA), Step-by-Step",
+    "https://scikit-learn.org/stable/modules/decomposition.html",
+    "2.5. Decomposing signals in components (matrix factorization problems)"
+  ],
+  [
+    "EuBBz3bI-aA",
+    "Machine Learning Fundamentals: Bias and Variance",
+    "https://scikit-learn.org/stable/modules/learning_curve.html",
+    "3.5. Validation curves: plotting scores to evaluate models"
+  ],
+  [
+    "F3PgltDzllc",
+    "Stanford CS224W: ML with Graphs | 2021 | Lecture 6.1 - Introduction to Graph Neural Networks",
+    "https://arxiv.org/abs/1811.00855",
+    "Session-based Recommendation with Graph Neural Networks"
+  ],
+  [
+    "PWvfrTgaPBI",
+    "The Sensitivity, Specificity, Precision, Recall Sing-a-Long!!!",
+    "https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html",
+    "Precision-Recall"
+  ],
+  [
+    "VMj-3S1tku0",
+    "The spelled-out intro to neural networks and backpropagation: building micrograd",
+    "https://d2l.ai/chapter_multilayer-perceptrons/backprop.html",
+    "4.3  Backpropagation – Dive into Deep Learning"
+  ],
+  [
+    "P6sfmUTpUmc",
+    "Building makemore Part 3: Activations & Gradients, BatchNorm",
+    "https://d2l.ai/chapter_convolutional-modern/batch-norm.html",
+    "7.3  Normalization Layers – Dive into Deep Learning"
+  ],
+  [
+    "SEnXr6v2ifU",
+    "MIT 6.S191 (2020): Recurrent Neural Networks",
+    "https://d2l.ai/chapter_recurrent-neural-networks/rnn.html",
+    "8.4  Recurrent Neural Networks – Dive into Deep Learning"
+  ],
+  [
+    "hZ4a4NgM3u0",
+    "Autoencoders | Deep Learning Animated",
+    "https://www.deeplearningbook.org/contents/autoencoders.html",
+    "Autoencoders · Deep Learning"
+  ],
+  [
+    "r7QDUPb2dCM",
+    "Introduction to PyTorch Tensors",
+    "https://docs.pytorch.org/tutorials/beginner/basics/tensorqs_tutorial.html",
+    "Tensors"
+  ],
+  [
+    "M0fX15_-xrY",
+    "The Fundamentals of Autograd",
+    "https://docs.pytorch.org/tutorials/beginner/introyt/autogradyt_tutorial.html",
+    "The Fundamentals of Autograd"
+  ],
+  [
+    "GGFUDMTxgfM",
+    "PyTorch training loop",
+    "https://docs.pytorch.org/tutorials/beginner/introyt/trainingyt.html",
+    "Training with PyTorch"
+  ],
+  [
+    "sCsPzVumtR8",
+    "Dataloader Design for PyTorch - Tongzhou Wang, MIT",
+    "https://docs.pytorch.org/tutorials/beginner/basics/data_tutorial.html",
+    "Datasets & DataLoaders"
+  ],
+  [
+    "07obsF0bOUA",
+    "Saving/ Loading checkpoints in Pytorch (Example 2: Resnet 18)",
+    "https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html",
+    "Saving and Loading Models"
+  ],
+  [
+    "Dicw8GDuEc8",
+    "Five Ways To Increase Your Model Performance Using PyTorch Profiler",
+    "https://docs.pytorch.org/tutorials/recipes/recipes/profiler_recipe.html",
+    "PyTorch Profiler"
+  ],
+  [
+    "eMlx5fFNoYc",
+    "Attention in transformers, step-by-step | Deep Learning Chapter 6",
+    "https://jalammar.github.io/illustrated-transformer/",
+    "The Illustrated Transformer – Jay Alammar – Visualizing machine learning one concept at a time."
+  ],
+  [
+    "kCc8FmEb1nY",
+    "Let's build GPT: from scratch, in code, spelled out.",
+    "https://nlp.seas.harvard.edu/annotated-transformer/",
+    "The Annotated Transformer"
+  ],
+  [
+    "lRRX-uE8eME",
+    "RoPE: Rotary Positional Embeddings",
+    "https://arxiv.org/abs/2104.09864",
+    "RoFormer: Enhanced Transformer with Rotary Position Embedding"
+  ],
+  [
+    "lVynu4bo1rY",
+    "Stanford CS336 Language Modeling from Scratch | Spring 2026 | Lecture 3: Architectures",
+    "https://arxiv.org/abs/2302.13971",
+    "LLaMA: Open and Efficient Foundation Language Models"
+  ],
+  [
+    "LPv1KfUXLCo",
+    "Stanford CS336 Language Modeling from Scratch | Spring 2025 | Lecture 4: Mixture of experts",
+    "https://www.deepspeed.ai/tutorials/mixture-of-experts/",
+    "Mixture of Experts (DeepSpeed MoE) - DeepSpeed"
+  ],
+  [
+    "zduSFxRajkE",
+    "Let's build the GPT Tokenizer",
+    "https://huggingface.co/learn/llm-course/chapter6/5",
+    "Byte-Pair Encoding tokenization · Hugging Face"
+  ],
+  [
+    "5sxHosTLPF8",
+    "Stanford CS336 Language Modeling from Scratch | Spring 2026 | Lecture 14: Data",
+    "https://arxiv.org/abs/2406.17557",
+    "The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale"
+  ],
+  [
+    "Q15rhEWZPQ4",
+    "Stanford CS336 Language Modeling from Scratch | Spring 2026 | Lecture 9: Scaling Laws",
+    "https://arxiv.org/abs/2203.15556",
+    "Training Compute-Optimal Large Language Models"
+  ],
+  [
+    "JpAxdTWQJxM",
+    "Stanford CS336 Language Modeling from Scratch | Spring 2026 | Lecture 12: Evaluation",
+    "https://arxiv.org/abs/2211.09110",
+    "Holistic Evaluation of Language Models"
+  ],
+  [
+    "NXevvEF3QVI",
+    "Creating your own ChatGPT: Supervised fine-tuning (SFT)",
+    "https://huggingface.co/docs/trl/en/sft_trainer",
+    "SFT Trainer · Hugging Face"
+  ],
+  [
+    "t1caDsMzWBk",
+    "LoRA & QLoRA Fine-tuning Explained In-Depth",
+    "https://huggingface.co/docs/peft/en/developer_guides/lora",
+    "LoRA · Hugging Face"
+  ],
+  [
+    "B8Ur62D3J3U",
+    "How to finetune LLMs on custom data domains using CPT | Chapter 1, SLM Training",
+    "https://arxiv.org/abs/2004.10964",
+    "Don't Stop Pretraining: Adapt Language Models to Domains and Tasks"
+  ],
+  [
+    "Dfu7vC9jo4w",
+    "Stanford CS336 Language Modeling from Scratch | Spring 2025 | Lecture 15: Alignment - SFT/RLHF",
+    "https://arxiv.org/abs/2203.02155",
+    "Training language models to follow instructions with human feedback"
+  ],
+  [
+    "y8uZ-oFjSOs",
+    "DPO : Direct Preference Optimization",
+    "https://huggingface.co/docs/trl/en/dpo_trainer",
+    "DPO Trainer · Hugging Face"
+  ],
+  [
+    "lfHX2hHRMVQ",
+    "RL Course by David Silver - Lecture 2: Markov Decision Process",
+    "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
+    "Part 1: Key Concepts in RL"
+  ],
+  [
+    "KHZVXao4qXs",
+    "RL Course by David Silver - Lecture 7: Policy Gradient Methods",
+    "https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html",
+    "Part 3: Intro to Policy Optimization"
+  ],
+  [
+    "xT4jxQUl0X8",
+    "DeepSeek's GRPO (Group Relative Policy Optimization) | Reinforcement Learning for LLMs",
+    "https://huggingface.co/docs/trl/en/grpo_trainer",
+    "GRPO Trainer · Hugging Face"
+  ],
+  [
+    "46f2QTDB08Q",
+    "Stanford CS336 Language Modeling from Scratch | Spring 2025 | Lecture 16: Alignment - RL 1",
+    "https://arxiv.org/abs/2501.12948",
+    "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning"
+  ],
+  [
+    "qGyFrqc34yc",
+    "Reinforcement Learning from Human Feedback explained with math derivations and the PyTorch code.",
+    "https://arxiv.org/abs/2210.10760",
+    "Scaling Laws for Reward Model Overoptimization"
+  ],
+  [
+    "izZba4UA7iY",
+    "Stanford CS336 Language Modeling from Scratch | Spring 2026 | Lecture 5: GPUs, TPUs",
+    "https://docs.nvidia.com/deeplearning/performance/dl-performance-gpu-background/index.html",
+    "GPU Performance Background User's Guide - NVIDIA Docs"
+  ],
+  [
+    "86FAWCzIe_4",
+    "CUDA Programming Course – High-Performance Computing with GPUs",
+    "https://docs.nvidia.com/cuda/cuda-programming-guide/index.html",
+    "CUDA Programming Guide"
+  ],
+  [
+    "E8Mju53VB00",
+    "Stanford CS336 Language Modeling from Scratch | Spring 2025 | Lecture 6: Kernels, Triton",
+    "https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html",
+    "Matrix Multiplication"
+  ],
+  [
+    "dUDGO66IadU",
+    "Intro to NVIDIA Nsight Systems | CUDA Developer Tools",
+    "https://docs.nvidia.com/nsight-systems/UserGuide/index.html",
+    "User Guide"
+  ],
+  [
+    "3U5t-3uaCew",
+    "Roofline Model Explained | GPU Course Part 16",
+    "https://hpc.fau.de/teaching/tutorials-and-courses/performance-engineering/roofline/",
+    "Practical Roofline Analysis by Example - NHR@FAU"
+  ],
+  [
+    "azLCUayJJoQ",
+    "Data Parallelism Using PyTorch DDP | NVAITC Webinar",
+    "https://docs.pytorch.org/tutorials/intermediate/ddp_tutorial.html",
+    "Getting Started with Distributed Data Parallel"
+  ],
+  [
+    "SzpOcwdIL0Y",
+    "Stanford CS336 Language Modeling from Scratch | Spring 2026 | Lecture 7: Parallelism",
+    "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/collectives.html",
+    "Collective Operations"
+  ],
+  [
+    "-caN92JtKqA",
+    "Part 3: FSDP Mixed Precision training",
+    "https://docs.pytorch.org/tutorials/intermediate/FSDP_tutorial.html",
+    "Getting Started with Fully Sharded Data Parallel (FSDP2)"
+  ],
+  [
+    "gHaNUcS1_O4",
+    "Efficient Large-Scale Language Model Training on GPU Clusters Using Megatron-LM | Jared Casper",
+    "https://github.com/NVIDIA/Megatron-LM/blob/main/docs/user-guide/parallelism-guide.md",
+    "Megatron-LM parallelism guide"
+  ],
+  [
+    "9kIvQOiwYzg",
+    "Part 4: Multi-GPU DDP Training with Torchrun (code walkthrough)",
+    "https://docs.pytorch.org/tutorials/beginner/ddp_series_fault_tolerance.html",
+    "Fault-tolerant Distributed Training with torchrun"
+  ],
+  [
+    "-caN92JtKqA",
+    "Part 3: FSDP Mixed Precision training",
+    "https://docs.pytorch.org/tutorials/recipes/recipes/amp_recipe.html",
+    "Automatic Mixed Precision"
+  ],
+  [
+    "l5s0dwvUbnE",
+    "Gradient Checkpointing explained in detail with example",
+    "https://huggingface.co/docs/transformers/en/grad_checkpointing",
+    "Gradient checkpointing · Hugging Face"
+  ],
+  [
+    "RcFrRqcV4ZA",
+    "FlashAttention Explained from Scratch",
+    "https://arxiv.org/abs/2205.14135",
+    "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness"
+  ],
+  [
+    "GmhnYe9QQoM",
+    "Inside torch.compile Guards: How They Work, What They Cost, & Ways to Optimize, PyTorch Compiler",
+    "https://docs.pytorch.org/tutorials/intermediate/torch_compile_tutorial.html",
+    "Introduction to torch.compile"
+  ],
+  [
+    "EfM546A79aM",
+    "Stanford CS336 Language Modeling from Scratch | Spring 2026 | Lecture 10: Inference",
+    "https://arxiv.org/abs/2309.06180",
+    "Efficient Memory Management for Large Language Model Serving with PagedAttention"
+  ],
+  [
+    "-kiOWUJQk6w",
+    "KV Cache Explained | LLM Inference System Design and GPU Memory",
+    "https://www.nvidia.com/en-us/glossary/kv-cache/",
+    "What Is KV Cache? | NVIDIA Glossary"
+  ],
+  [
+    "5ZlavKF_98U",
+    "Fast LLM Serving with vLLM and PagedAttention",
+    "https://arxiv.org/abs/2309.06180",
+    "Efficient Memory Management for Large Language Model Serving with PagedAttention"
+  ],
+  [
+    "WmvZwR4rKJg",
+    "LLM Quantization Explained: GPTQ, AWQ, QLoRA, GGUF and More",
+    "https://huggingface.co/docs/transformers/en/quantization/overview",
+    "Quantization methods"
+  ],
+  [
+    "l8gWQlrVOKQ",
+    "How LLMs Get Faster Without Changing Their Outputs | Speculative Decoding",
+    "https://arxiv.org/abs/2211.17192",
+    "Fast Inference from Transformers via Speculative Decoding"
+  ],
+  [
+    "vM3kzJIPvvw",
+    "How LLM Serving Works: An Introduction to vLLM and SGLang",
+    "https://docs.vllm.ai/en/latest/getting_started/quickstart/",
+    "Quickstart - vLLM"
+  ],
+  [
+    "jFflwpx4iK0",
+    "Lecture 11A: Deploying ML Models (Full Stack Deep Learning - Spring 2021)",
+    "https://martinfowler.com/articles/cd4ml.html",
+    "Continuous Delivery for Machine Learning"
+  ],
+  [
+    "tkZMj1VKD9s",
+    "Vision Transformers explained",
+    "https://arxiv.org/abs/2010.11929",
+    "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale"
+  ],
+  [
+    "fGwH2YoQkDM",
+    "OpenAI CLIP Explained | Multi-modal ML",
+    "https://arxiv.org/abs/2103.00020",
+    "Learning Transferable Visual Models From Natural Language Supervision"
+  ],
+  [
+    "lbGugemmozk",
+    "Vision Language Models | Multi Modality, Image Captioning, Text-to-Image | Advantages of VLM's",
+    "https://huggingface.co/blog/vlms",
+    "Vision Language Models Explained"
+  ],
+  [
+    "fbLgFrlTnGU",
+    "What are Diffusion Models?",
+    "https://huggingface.co/blog/annotated-diffusion",
+    "The Annotated Diffusion Model"
+  ],
+  [
+    "Wm_ib30y0Z0",
+    "OpenAI Whisper: Convert Speech To Text | OpenAI Whisper Explained in 8 Minutes | Simplilearn",
+    "https://arxiv.org/abs/2212.04356",
+    "Robust Speech Recognition via Large-Scale Weak Supervision"
+  ],
+  [
+    "w-Ru0VL6IT8",
+    "Docling from IBM | Open Source Library To Make Documents AI Ready |  LlamaIndex",
+    "https://arxiv.org/abs/2408.09869",
+    "Docling Technical Report"
+  ],
+  [
+    "jGg_1h0qzaM",
+    "LangGraph Complete Course for Beginners – Complex AI Agents with Python",
+    "https://docs.langchain.com/oss/python/langgraph/workflows-agents",
+    "Workflows and agents - Docs by LangChain"
+  ],
+  [
+    "CQywdSdi5iA",
+    "The Model Context Protocol (MCP)",
+    "https://modelcontextprotocol.io/docs/learn/architecture",
+    "Architecture overview - Model Context Protocol"
+  ],
+  [
+    "BBPQYtR7oUk",
+    "Context engineering explained: What every AI developer should know",
+    "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+    "Effective context engineering for AI agents \\ Anthropic"
+  ],
+  [
+    "hvAPnpSfSGo",
+    "LangGraph: Multi-Agent Workflows",
+    "https://www.anthropic.com/engineering/multi-agent-research-system",
+    "How we built our multi-agent research system \\ Anthropic"
+  ],
+  [
+    "oSjAbx67f0k",
+    "How to Debug, Evaluate, and Ship Reliable AI Agents with LangSmith",
+    "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+    "Demystifying evals for AI agents \\ Anthropic"
+  ],
+  [
+    "LQ4iW3PO36E",
+    "Protege Tutorial",
+    "https://protege.stanford.edu/publications/ontology_development/ontology101.pdf",
+    "Ontology Development 101"
+  ],
+  [
+    "CgqTRNtsgA4",
+    "Intro to SPARQL",
+    "https://jena.apache.org/tutorials/sparql.html",
+    "Apache Jena - SPARQL Tutorial"
+  ],
+  [
+    "SwoHcYywmLw",
+    "Langchain & Neo4j: Create Knowledge Graphs from Text",
+    "https://neo4j.com/labs/apoc/5/nlp/build-knowledge-graph-nlp-ontologies/",
+    "Tutorial: Build a Knowledge Graph using NLP and Ontologies - APOC Extended Documentation"
+  ],
+  [
+    "X9yl0pTP9fY",
+    "Stanford CS224W: Machine Learning with Graphs | 2021 | Lecture 11.1 - Reasoning in Knowledge Graphs",
+    "https://arxiv.org/abs/2003.02320",
+    "Knowledge Graphs"
+  ],
+  [
+    "XvKiTfd6Xvo",
+    "The Complete Guide to Hybrid Search in RAG (BM25 + Embeddings + Reranker)",
+    "https://qdrant.tech/documentation/tutorials-basics/reranking-hybrid-search/",
+    "Hybrid Search with Reranking - Qdrant"
+  ],
+  [
+    "rn42Hw_ukJw",
+    "Build GraphRAG with Neo4j End-to-End | Advanced RAG",
+    "https://neo4j.com/docs/neo4j-graphrag-python/current/user_guide_rag.html",
+    "User Guide: RAG"
+  ],
+  [
+    "Cq_jg4iQ4lk",
+    "[Research] Show and Tell: How to Read an Academic Paper Using Keshav's Approach",
+    "https://systems.cs.columbia.edu/ds2-class/papers/keshav-paper.pdf#page=1",
+    "How to Read a Paper"
+  ],
+  [
+    "NTnfYXuTbkM",
+    "MLflow Experiment Tracking Tutorial | Autolog, Runs & Best Model",
+    "https://mlflow.org/docs/latest/ml/tracking/",
+    "ML Experiment Tracking | MLflow AI Platform"
+  ],
+  [
+    "eH758kaFxF4",
+    "Rob de Wit - Becoming a Pokémon Master with DVC: reproducible machine learning experiments",
+    "https://docs.pytorch.org/docs/stable/notes/randomness.html",
+    "PyTorch reproducibility"
+  ],
+  [
+    "ArSoUNmczIM",
+    "How to write a great research paper",
+    "https://simon.peytonjones.org/great-research-paper/",
+    "How to Write a Great Research Paper - Simon Peyton Jones"
+  ],
+  [
+    "-m8CDR_lHXo",
+    "Discussing Staff Engineer by Will Larson: How to Navigate Technical Leadership Beyond Senior Level",
+    "https://staffeng.com/guides/what-do-staff-engineers-actually-do/",
+    "What do Staff engineers actually do? | Staff Engineer: Leadership beyond the management track"
+  ],
+  [
+    "LMBqGPLvonU",
+    "Lesson 55 - Architecture Decision Records",
+    "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions",
+    "Documenting Architecture Decisions"
+  ],
+  [
+    "sT_-owjKIbA",
+    "How to Give a Great Research Talk",
+    "https://simon.peytonjones.org/great-research-talk/",
+    "How to Give a Great Research Talk - Simon Peyton Jones"
+  ],
+  [
+    "97GC4yaI-o4",
+    "How to mentor software engineers [Panel Discussion]",
+    "https://www.engineeringladders.com/",
+    "Introduction | Engineering Ladders"
+  ],
+  [
+    "Th8JoIan4dg",
+    "How to Get and Evaluate Startup Ideas | Startup School",
+    "https://www.ycombinator.com/library/Ri-how-to-pick-a-startup-idea",
+    "How To Pick A Startup Idea : YC Startup Library | Y Combinator"
+  ],
+  [
+    "xaZcQyHFVjY",
+    "Why Your Machine Learning Resume Gets Rejected (and how to fix it)",
+    "https://www.coursera.org/articles/machine-learning-resume/",
+    "Machine Learning Resume: Tips, Examples, and Writing Guide | Coursera"
+  ],
+  [
+    "QEaBAZQCtwE",
+    "Getting Started With Hugging Face in 15 Minutes | Transformers, Pipeline, Tokenizer, Models",
+    "https://huggingface.co/docs/transformers/en/quicktour",
+    "Transformers quickstart"
+  ],
+  [
+    "Cb8DZraP9n0",
+    "How to Create Synthetic Datasets for Fine-Tuning Llama",
+    "https://arxiv.org/abs/2212.10560",
+    "Self-Instruct: Aligning Language Models with Self-Generated Instructions"
+  ],
+  [
+    "Ug_ruu-tte4",
+    "Evaluating LLM Apps Explained in 2 Minutes | RAGAS + LangChain",
+    "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/",
+    "List of available metrics - Ragas"
+  ],
+  [
+    "hCsBKtnZxdc",
+    "Data preparation and structuring | Dataset construction for LLM fine-tuning",
+    "https://huggingface.co/docs/transformers/en/chat_templating",
+    "Chat templates · Hugging Face"
+  ],
+  [
+    "1xUeL63ymM0",
+    "New LLM Engineering course: Structured Outputs",
+    "https://developers.openai.com/api/docs/guides/structured-outputs",
+    "Structured model outputs | OpenAI API"
+  ],
+  [
+    "IIvORO248Zs",
+    "LLM Fine Tuning Crash Course | LLM Fine Tuning Tutorial",
+    "https://huggingface.co/docs/peft/en/quicktour",
+    "Quicktour · Hugging Face"
+  ],
+  [
+    "nlUqPKeomrY",
+    "Ablation Study in Machine Learning | Explained Simply",
+    "https://www.ultralytics.com/glossary/ablation-study",
+    "Ablation Study: Measuring What Matters | Ultralytics"
+  ],
+  [
+    "NEosNY_d4zg",
+    "LoraModel.merge_and_unload Deep Dive",
+    "https://huggingface.co/docs/peft/en/developer_guides/checkpoint",
+    "PEFT checkpoint format · Hugging Face"
+  ],
+  [
+    "DW-mo65DJ-Q",
+    "LLM Inference Performance: Latency and Throughput Metrics",
+    "https://docs.nvidia.com/nim/benchmarking/llm/overview",
+    "Overview | NVIDIA NIM Benchmarking Documentation"
+  ]
+]
+const curriculum = [
+  {
+    "id": "M01",
+    "title": "Mathematics for AI",
+    "items": [
+      [
+        0,
+        "Vectors, tensors, norms & broadcasting"
+      ],
+      [
+        1,
+        "Matrix products, projections & transformations"
+      ],
+      [
+        2,
+        "Chain rule, gradients, Jacobians & Hessians"
+      ],
+      [
+        3,
+        "Eigenvectors, SVD & low-rank approximation"
+      ],
+      [
+        4,
+        "Floating point & numerical stability"
+      ],
+      [
+        5,
+        "Tensor complexity & compute budgets"
+      ]
+    ]
+  },
+  {
+    "id": "M02",
+    "title": "Probability & statistics",
+    "items": [
+      [
+        6,
+        "Conditional probability & Bayes"
+      ],
+      [
+        7,
+        "Expectation, variance, covariance & sampling"
+      ],
+      [
+        8,
+        "Softmax, entropy, cross-entropy & KL"
+      ],
+      [
+        9,
+        "Likelihood, MAP & Bayesian inference"
+      ],
+      [
+        10,
+        "Confidence intervals, effect sizes & hypothesis tests"
+      ],
+      [
+        11,
+        "Calibration & uncertainty"
+      ]
+    ]
+  },
+  {
+    "id": "M03",
+    "title": "Optimization",
+    "items": [
+      [
+        12,
+        "SGD & minibatches"
+      ],
+      [
+        13,
+        "Momentum, RMSProp, Adam & AdamW"
+      ],
+      [
+        14,
+        "Convexity & loss landscapes"
+      ],
+      [
+        15,
+        "Warmup, schedules & weight decay"
+      ],
+      [
+        16,
+        "Gradient clipping & instability"
+      ],
+      [
+        5,
+        "Optimizer states & memory accounting"
+      ]
+    ]
+  },
+  {
+    "id": "M04",
+    "title": "Programming & systems",
+    "items": [
+      [
+        17,
+        "Python generators, decorators, typing & memory"
+      ],
+      [
+        18,
+        "NumPy vectorization & array layout"
+      ],
+      [
+        19,
+        "Algorithms, data structures & complexity"
+      ],
+      [
+        20,
+        "C++ pointers & memory allocation"
+      ],
+      [
+        21,
+        "Concurrency, processes & networking"
+      ],
+      [
+        22,
+        "Profiling, debugging & automated tests"
+      ]
+    ]
+  },
+  {
+    "id": "M05",
+    "title": "Classical ML",
+    "items": [
+      [
+        23,
+        "Regression & regularization"
+      ],
+      [
+        24,
+        "Trees, boosting, forests & stacking"
+      ],
+      [
+        25,
+        "Clustering & dimensionality reduction"
+      ],
+      [
+        26,
+        "Bias, variance & model selection"
+      ],
+      [
+        27,
+        "Temporal prediction, recommendation & GNNs"
+      ],
+      [
+        28,
+        "Evaluation, leakage & error analysis"
+      ]
+    ]
+  },
+  {
+    "id": "M06",
+    "title": "Deep learning",
+    "items": [
+      [
+        29,
+        "Forward pass & backpropagation"
+      ],
+      [
+        30,
+        "Initialization, activations & gradients"
+      ],
+      [
+        31,
+        "CNNs, recurrent networks, LSTM & GRU"
+      ],
+      [
+        30,
+        "Normalization & residual connections"
+      ],
+      [
+        32,
+        "Autoencoders & contrastive representations"
+      ],
+      [
+        16,
+        "Debugging training and generalization"
+      ]
+    ]
+  },
+  {
+    "id": "M07",
+    "title": "PyTorch internals",
+    "items": [
+      [
+        33,
+        "Tensor storage, views, strides & devices"
+      ],
+      [
+        34,
+        "Autograd & custom backward passes"
+      ],
+      [
+        35,
+        "Custom layers, losses & optimizers"
+      ],
+      [
+        36,
+        "DataLoaders, batching & training loops"
+      ],
+      [
+        37,
+        "Checkpoints, reproducibility & accumulation"
+      ],
+      [
+        38,
+        "Profiling, compilation & memory debugging"
+      ]
+    ]
+  },
+  {
+    "id": "M08",
+    "title": "Transformer architectures",
+    "items": [
+      [
+        39,
+        "Q, K, V & attention scaling"
+      ],
+      [
+        40,
+        "Causal masks, multi-head & cross-attention"
+      ],
+      [
+        41,
+        "RoPE, ALiBi & long contexts"
+      ],
+      [
+        42,
+        "GPT, BERT & encoder-decoder design"
+      ],
+      [
+        43,
+        "GQA, MQA, SwiGLU, RMSNorm & MoE"
+      ],
+      [
+        5,
+        "Implement a decoder and count FLOPs"
+      ]
+    ]
+  },
+  {
+    "id": "M09",
+    "title": "Pretraining",
+    "items": [
+      [
+        44,
+        "BPE, SentencePiece & vocabulary design"
+      ],
+      [
+        45,
+        "Filtering, deduplication & packing"
+      ],
+      [
+        40,
+        "Causal and masked objectives"
+      ],
+      [
+        46,
+        "Scaling laws & compute budgets"
+      ],
+      [
+        35,
+        "Loss curves, perplexity & checkpoint recovery"
+      ],
+      [
+        47,
+        "Contamination, evaluation & ablations"
+      ]
+    ]
+  },
+  {
+    "id": "M10",
+    "title": "Post-training",
+    "items": [
+      [
+        48,
+        "Instruction tuning & loss masking"
+      ],
+      [
+        49,
+        "LoRA, QLoRA & adapter design"
+      ],
+      [
+        50,
+        "Continued pretraining & forgetting"
+      ],
+      [
+        51,
+        "Reward models & RLHF"
+      ],
+      [
+        52,
+        "Direct preference optimization"
+      ],
+      [
+        47,
+        "Alignment evaluation & robustness"
+      ]
+    ]
+  },
+  {
+    "id": "M11",
+    "title": "Reinforcement learning",
+    "items": [
+      [
+        53,
+        "MDPs, values & Bellman equations"
+      ],
+      [
+        54,
+        "Policy gradients & actor-critic"
+      ],
+      [
+        55,
+        "PPO, GRPO & credit assignment"
+      ],
+      [
+        56,
+        "Reasoning, search & test-time compute"
+      ],
+      [
+        56,
+        "Process vs outcome supervision"
+      ],
+      [
+        57,
+        "Reward hacking & generalization"
+      ]
+    ]
+  },
+  {
+    "id": "M12",
+    "title": "GPU computing",
+    "items": [
+      [
+        58,
+        "GPU architecture & parallelism"
+      ],
+      [
+        59,
+        "Threads, warps, blocks & memory"
+      ],
+      [
+        59,
+        "CUDA kernels & coalescing"
+      ],
+      [
+        60,
+        "Triton matrix operations"
+      ],
+      [
+        61,
+        "Nsight Systems & Compute"
+      ],
+      [
+        62,
+        "Roofline, bandwidth & utilization"
+      ]
+    ]
+  },
+  {
+    "id": "M13",
+    "title": "Distributed training",
+    "items": [
+      [
+        63,
+        "PyTorch Distributed & DDP"
+      ],
+      [
+        64,
+        "NCCL collectives & communication"
+      ],
+      [
+        65,
+        "FSDP, DeepSpeed ZeRO & sharding"
+      ],
+      [
+        66,
+        "Tensor, pipeline & expert parallelism"
+      ],
+      [
+        66,
+        "Megatron-LM training configuration"
+      ],
+      [
+        67,
+        "Multi-node checkpointing & recovery"
+      ]
+    ]
+  },
+  {
+    "id": "M14",
+    "title": "Training optimization",
+    "items": [
+      [
+        68,
+        "Mixed precision & loss scaling"
+      ],
+      [
+        69,
+        "Activation checkpointing & accumulation"
+      ],
+      [
+        70,
+        "FlashAttention & memory traffic"
+      ],
+      [
+        71,
+        "Compilation & kernel fusion"
+      ],
+      [
+        5,
+        "Tokens per second & model FLOPs utilization"
+      ],
+      [
+        62,
+        "Training cost & scaling trade-offs"
+      ]
+    ]
+  },
+  {
+    "id": "M15",
+    "title": "Inference & deployment",
+    "items": [
+      [
+        73,
+        "Decoding & KV cache"
+      ],
+      [
+        74,
+        "Continuous batching & PagedAttention"
+      ],
+      [
+        75,
+        "INT4, INT8, GPTQ & AWQ"
+      ],
+      [
+        76,
+        "Speculative decoding"
+      ],
+      [
+        77,
+        "vLLM, SGLang & model export"
+      ],
+      [
+        78,
+        "Containers, GPU orchestration & monitoring"
+      ]
+    ]
+  },
+  {
+    "id": "M16",
+    "title": "Multimodal AI",
+    "items": [
+      [
+        79,
+        "Vision Transformers"
+      ],
+      [
+        80,
+        "CLIP & contrastive learning"
+      ],
+      [
+        81,
+        "Vision-language alignment"
+      ],
+      [
+        82,
+        "Diffusion & flow matching"
+      ],
+      [
+        83,
+        "Speech & audio models"
+      ],
+      [
+        84,
+        "Document vision & multimodal evaluation"
+      ]
+    ]
+  },
+  {
+    "id": "M17",
+    "title": "Agent engineering",
+    "items": [
+      [
+        85,
+        "State, routing & orchestration"
+      ],
+      [
+        86,
+        "Tools, skills & MCP"
+      ],
+      [
+        87,
+        "Context budgets & progressive disclosure"
+      ],
+      [
+        88,
+        "Planning, memory & coordination"
+      ],
+      [
+        89,
+        "Feedback-driven improvement"
+      ],
+      [
+        89,
+        "Guardrails, access control & evaluation"
+      ]
+    ]
+  },
+  {
+    "id": "M18",
+    "title": "Ontology & retrieval",
+    "items": [
+      [
+        90,
+        "Classes, instances, properties & axioms"
+      ],
+      [
+        91,
+        "RDF, OWL, SPARQL & SHACL"
+      ],
+      [
+        92,
+        "Entity and relationship extraction"
+      ],
+      [
+        93,
+        "Schema alignment, reasoning & provenance"
+      ],
+      [
+        94,
+        "BM25, embeddings & reranking"
+      ],
+      [
+        95,
+        "Graph retrieval & competency questions"
+      ]
+    ]
+  },
+  {
+    "id": "M19",
+    "title": "Research methods",
+    "items": [
+      [
+        96,
+        "Literature review & research gaps"
+      ],
+      [
+        10,
+        "Hypotheses, controls & experimental design"
+      ],
+      [
+        97,
+        "Baselines, tracking & reproducibility"
+      ],
+      [
+        98,
+        "Replicate a paper from a clean environment"
+      ],
+      [
+        112,
+        "Ablation, uncertainty & error analysis"
+      ],
+      [
+        99,
+        "Research writing, ethics & peer review"
+      ]
+    ]
+  },
+  {
+    "id": "M20",
+    "title": "Technical leadership",
+    "items": [
+      [
+        100,
+        "First principles & independent judgment"
+      ],
+      [
+        101,
+        "Architecture decisions & research priorities"
+      ],
+      [
+        102,
+        "Present research to different audiences"
+      ],
+      [
+        103,
+        "Engineering ownership & mentorship"
+      ],
+      [
+        104,
+        "Product feasibility & innovation"
+      ],
+      [
+        105,
+        "Research CV, portfolio & interviews"
+      ]
+    ]
+  },
+  {
+    "id": "FT01",
+    "title": "Model selection",
+    "items": [
+      [
+        106,
+        "Compare checkpoints"
+      ],
+      [
+        42,
+        "Inspect architecture & parameter count"
+      ],
+      [
+        44,
+        "Audit vocabulary and token costs"
+      ],
+      [
+        106,
+        "Review licensing and hardware needs"
+      ],
+      [
+        106,
+        "Run baseline inference"
+      ]
+    ]
+  },
+  {
+    "id": "FT02",
+    "title": "Dataset engineering",
+    "items": [
+      [
+        109,
+        "Define an instruction schema"
+      ],
+      [
+        107,
+        "Generate and verify synthetic examples"
+      ],
+      [
+        45,
+        "Normalize and deduplicate"
+      ],
+      [
+        47,
+        "Split by source family"
+      ],
+      [
+        109,
+        "Audit label quality"
+      ]
+    ]
+  },
+  {
+    "id": "FT03",
+    "title": "Benchmark design",
+    "items": [
+      [
+        47,
+        "Build a locked gold set"
+      ],
+      [
+        28,
+        "Score entity and relation F1"
+      ],
+      [
+        110,
+        "Validate JSON and grounding"
+      ],
+      [
+        108,
+        "Test unseen document families"
+      ],
+      [
+        114,
+        "Measure latency and memory"
+      ]
+    ]
+  },
+  {
+    "id": "FT04",
+    "title": "Supervised tuning",
+    "items": [
+      [
+        48,
+        "Mask prompts and padding"
+      ],
+      [
+        109,
+        "Format chat templates"
+      ],
+      [
+        111,
+        "Configure a training run"
+      ],
+      [
+        15,
+        "Sweep batch size, epochs and learning rate"
+      ],
+      [
+        97,
+        "Interpret validation curves"
+      ]
+    ]
+  },
+  {
+    "id": "FT05",
+    "title": "Efficient adaptation",
+    "items": [
+      [
+        49,
+        "Derive the LoRA update"
+      ],
+      [
+        49,
+        "Choose rank, alpha and target layers"
+      ],
+      [
+        75,
+        "Quantize weights for QLoRA"
+      ],
+      [
+        113,
+        "Save, reload and merge adapters"
+      ],
+      [
+        111,
+        "Compare PEFT and full tuning"
+      ]
+    ]
+  },
+  {
+    "id": "FT06",
+    "title": "Domain adaptation",
+    "items": [
+      [
+        50,
+        "Continued pretraining pilot"
+      ],
+      [
+        48,
+        "Tune a document instruction set"
+      ],
+      [
+        51,
+        "Mix tasks and inspect interference"
+      ],
+      [
+        50,
+        "Measure catastrophic forgetting"
+      ],
+      [
+        47,
+        "Assess transfer to new formats"
+      ]
+    ]
+  },
+  {
+    "id": "FT07",
+    "title": "Preference learning",
+    "items": [
+      [
+        52,
+        "Collect chosen and rejected responses"
+      ],
+      [
+        52,
+        "Compare reference policies"
+      ],
+      [
+        109,
+        "Check preference labels"
+      ],
+      [
+        56,
+        "Verify reasoning outcomes"
+      ],
+      [
+        108,
+        "Evaluate constraint handling and abstention"
+      ]
+    ]
+  },
+  {
+    "id": "FT08",
+    "title": "Training efficiency",
+    "items": [
+      [
+        68,
+        "Benchmark precision modes"
+      ],
+      [
+        69,
+        "Compare accumulation and recomputation"
+      ],
+      [
+        61,
+        "Profile peak GPU memory"
+      ],
+      [
+        65,
+        "Test distributed tuning"
+      ],
+      [
+        114,
+        "Compute throughput and cost per example"
+      ]
+    ]
+  },
+  {
+    "id": "FT09",
+    "title": "Serving & integration",
+    "items": [
+      [
+        113,
+        "Export versioned adapters"
+      ],
+      [
+        75,
+        "Measure quantization regressions"
+      ],
+      [
+        77,
+        "Serve an inference endpoint"
+      ],
+      [
+        95,
+        "Connect ontology retrieval"
+      ],
+      [
+        89,
+        "Run regression checks"
+      ]
+    ]
+  },
+  {
+    "id": "FT10",
+    "title": "Independent study",
+    "items": [
+      [
+        47,
+        "Compare tuned and base models"
+      ],
+      [
+        108,
+        "Compare RAG, tuning and both"
+      ],
+      [
+        112,
+        "Ablate data volume and quality"
+      ],
+      [
+        97,
+        "Test architecture and parameter choices"
+      ],
+      [
+        99,
+        "Publish reproducible findings"
+      ]
+    ]
+  },
+  {
+    "id": "O",
+    "title": "Enterprise ontology",
+    "items": [
+      [
+        84,
+        "Parse sections, tables, diagrams and versions"
+      ],
+      [
+        90,
+        "Define business classes, properties and constraints"
+      ],
+      [
+        92,
+        "Map entities, resolve aliases and retain sources"
+      ],
+      [
+        110,
+        "Extract PRDs, stable IDs and linked acceptance tests"
+      ],
+      [
+        110,
+        "Validate schema, duplicates, ambiguity and coverage"
+      ],
+      [
+        94,
+        "Compare lexical, dense and graph retrieval"
+      ],
+      [
+        87,
+        "Integrate progressive skills, access controls and review"
+      ],
+      [
+        95,
+        "Test process discovery and constraint explanations"
+      ]
+    ]
+  },
+  {
+    "id": "E",
+    "title": "Model experiments",
+    "items": [
+      [
+        106,
+        "E01 · Untuned baseline"
+      ],
+      [
+        87,
+        "E02 · Improved prompt"
+      ],
+      [
+        94,
+        "E03 · Retrieval baseline"
+      ],
+      [
+        111,
+        "E04 · LoRA supervised tuning"
+      ],
+      [
+        49,
+        "E05 · QLoRA memory comparison"
+      ],
+      [
+        95,
+        "E06 · Tuned model plus retrieval"
+      ],
+      [
+        49,
+        "E07 · Rank ablation"
+      ],
+      [
+        112,
+        "E08 · Dataset size curve"
+      ],
+      [
+        45,
+        "E09 · Data quality ablation"
+      ],
+      [
+        51,
+        "E10 · Single vs multi-task"
+      ],
+      [
+        52,
+        "E11 · Preference tuning"
+      ],
+      [
+        46,
+        "E12 · Model size comparison"
+      ],
+      [
+        47,
+        "E13 · Unseen documents"
+      ],
+      [
+        110,
+        "E14 · External validation"
+      ],
+      [
+        61,
+        "E15 · Training efficiency"
+      ],
+      [
+        114,
+        "E16 · Serving costs"
+      ]
+    ]
+  },
+  {
+    "id": "Jan",
+    "title": "January · MiniGrad",
+    "items": [
+      [
+        29,
+        "W01 · Diagnose gaps, inspect ontology, run baseline"
+      ],
+      [
+        49,
+        "W02 · Autograd, attention, gold set and first adapter"
+      ],
+      [
+        40,
+        "W03 · Transformer blocks, extraction and retrieval tests"
+      ],
+      [
+        75,
+        "W04 · Verify MiniGrad, PRD schema and QLoRA errors"
+      ]
+    ]
+  },
+  {
+    "id": "Feb",
+    "title": "February · MiniGPT",
+    "items": [
+      [
+        40,
+        "W05 · Decoder, document mapping and SFT dataset"
+      ],
+      [
+        44,
+        "W06 · Tokenization, provenance and rank sweep"
+      ],
+      [
+        46,
+        "W07 · Scaling laws, DDP and dataset curves"
+      ],
+      [
+        43,
+        "W08 · Train MiniGPT and report held-out results"
+      ]
+    ]
+  },
+  {
+    "id": "Mar",
+    "title": "March · OntologyLM",
+    "items": [
+      [
+        50,
+        "W09 · Precision, competency coverage and forgetting"
+      ],
+      [
+        54,
+        "W10 · Policy gradients, DDP and hybrid retrieval"
+      ],
+      [
+        52,
+        "W11 · Preferences, constraint reasoning and FSDP"
+      ],
+      [
+        55,
+        "W12 · Compare adapted models and review agent failures"
+      ]
+    ]
+  },
+  {
+    "id": "Apr",
+    "title": "April · ScaleGPT",
+    "items": [
+      [
+        60,
+        "W13 · Kernels, graph comparison and model size"
+      ],
+      [
+        64,
+        "W14 · Collectives, retrieval errors and distributed tuning"
+      ],
+      [
+        66,
+        "W15 · Megatron, attention and validation controls"
+      ],
+      [
+        67,
+        "W16 · Recovery tests, agent integration and scaling report"
+      ]
+    ]
+  },
+  {
+    "id": "May",
+    "title": "May · FastLLM",
+    "items": [
+      [
+        73,
+        "W17 · Cache, context and deploy adapter"
+      ],
+      [
+        75,
+        "W18 · Quantization and latency benchmarks"
+      ],
+      [
+        81,
+        "W19 · Document vision and unseen formats"
+      ],
+      [
+        70,
+        "W20 · Reproduce an optimization and run ablations"
+      ]
+    ]
+  },
+  {
+    "id": "Jun",
+    "title": "June · Independent research",
+    "items": [
+      [
+        96,
+        "W21 · Choose gap, freeze hypothesis and protocol"
+      ],
+      [
+        97,
+        "W22 · Implement change and run controlled experiments"
+      ],
+      [
+        112,
+        "W23 · Check reproducibility, uncertainty and failures"
+      ],
+      [
+        102,
+        "W24 · Defend findings, finalize CV and handover"
+      ]
+    ]
+  }
+]
+
+// Stable identifiers keep progress independent of search and display order.
+const studyGroups=['Foundations','Models','AI systems','Applied AI','Research & leadership','Fine-tuning','Projects','Weekly plan']
+const studyDeps={
+ 'M06.01':'M01.01 M01.03','M07.02':'M01.03 M07.01','M08.01':'M01.02 M02.03',
+ 'M08.02':'M08.01','M08.06':'M08.02 M07.04','M09.05':'M09.03 M03.02',
+ 'M10.02':'M01.04 M07.03','M10.05':'M02.03 M10.01','M11.03':'M11.02 M03.01',
+ 'M12.03':'M04.04 M12.02','M13.01':'M07.04 M12.02','M13.03':'M13.01 M13.02',
+ 'M13.05':'M13.04 M08.05','M14.03':'M08.01 M12.02','M15.01':'M08.02',
+ 'FT04.03':'FT01.05 FT02.05 FT03.01','FT05.03':'FT05.01','FT10.01':'FT04.03 FT03.02'
+}
+const units=curriculum.flatMap(({id,title,items},i)=>items.map(([source,name],j)=>({
+ id:id+'.'+String(j+1).padStart(2,'0'),module:id,title,name,source,
+ group:[5,11,15,18,20,30,32,38].findIndex(limit=>i<limit)
+})))
+const course=units.filter(u=>u.group<6)
+const studied=u=>!!db.study?.[u.id]
+const tally=list=>list.filter(studied).length
+const missing=u=>(studyDeps[u.id]||'').split(' ').filter(id=>id&&!db.study?.[id])
+let studyTab='All',studyQuery='',studyStatus='All topics',studyModule='M01'
+function studyChange(id,on){
+ db.study??={}
+ if(on) db.study[id]=k
+ else delete db.study[id]
+ save()
+ drawStudy()
+}
+function studyLog(id){
+ const u=units.find(t=>t.id===id)
+ log(4)
+ const fields=$('modal').querySelectorAll('input,select')
+ fields[0].value=id+' · '+u.name
+ fields[1].value=u.group===5?1:u.module==='M18'||u.module==='O'?2:u.module==='M17'?4:u.group===0?5:u.group===2?7:0
+}
+function studyPage(){
+ return `<div id="study">
+ <div id="studyStats" aria-live="polite"></div>
+ <div class="sTools"><input type="search" id="studySearch" placeholder="Search topics or module IDs" aria-label="Search topics" value="${esc(studyQuery)}" oninput="studyQuery=this.value;drawStudy()">
+ <select aria-label="Track" onchange="studyTab=this.value;drawStudy()">${['All',...studyGroups].map(t=>'<option '+(t===studyTab?'selected':'')+'>'+t+'</option>').join('')}</select>
+ <select aria-label="Progress filter" onchange="studyStatus=this.value;drawStudy()">${['All topics','Ready','Pending','Completed'].map(t=>'<option '+(t===studyStatus?'selected':'')+'>'+t+'</option>').join('')}</select>
+ ${btn('Journal ↓',"$('journalStart').scrollIntoView()",'outline')}</div>
+ <div class="sGrid"><section id="studyList" aria-label="Modules"></section><section id="studyDetail"></section></div>
+ <div id="journalStart"></div></div>`
+}
+function drawStudy(){
+ const n=tally(course),pct=Math.round(100*n/course.length)
+ const logs=db.logs.filter(l=>l.page===4)
+ const measure=(label,value)=>'<div><small>'+label+'</small><b>'+value+'</b></div>'
+ $('studyStats').innerHTML=`<div><small>MISSION 180 · JAN – JUN 2027</small><b>${pct}% <span>· ${n} / ${course.length} topics</span></b><progress max="${course.length}" value="${n}"></progress></div>`+
+ measure('Modules finished',curriculum.slice(0,30).filter(m=>course.filter(u=>u.module===m.id).every(studied)).length+' / 30')+
+ measure('Project tasks',tally(units.filter(u=>u.group===6))+' / 24')+
+ measure('Weekly milestones',tally(units.filter(u=>u.group===7))+' / 24')+
+ measure('Study time · all logs',(logs.reduce((s,l)=>s+Number(l.min||0),0)/60).toFixed(1)+' h')
+ const matches=units.filter(u=>(studyTab==='All'||studyGroups[u.group]===studyTab)
+ &&(u.id+' '+u.title+' '+u.name).toLowerCase().includes(studyQuery.trim().toLowerCase())
+ &&(studyStatus==='All topics'||(studyStatus==='Completed'?studied(u):!studied(u)&&(studyStatus!=='Ready'||!missing(u).length))))
+ const ids=[...new Set(matches.map(u=>u.module))]
+ if(!ids.includes(studyModule))studyModule=ids[0]||'M01'
+ let last=-1
+ $('studyList').innerHTML=ids.map(id=>{
+  const list=units.filter(u=>u.module===id), {group,title}=list[0]
+  const heading=last===group?'':'<h3>'+studyGroups[group]+'</h3>'
+  last=group
+  return heading+btn('<span>'+id+' · '+title+'</span><small>'+tally(list)+'/'+list.length+'</small>',"studyModule='"+id+"';drawStudy();$('studyDetail').scrollIntoView({block:'nearest'})",id===studyModule?'selected':'')
+ }).join('')||'<p>No matching modules</p>'
+ const current=matches.filter(u=>u.module===studyModule)
+ const all=units.filter(u=>u.module===studyModule)
+ $('studyDetail').innerHTML=!current.length?'<p>Try another search or filter.</p>':`
+ <div class="pair"><h2>${studyModule} · ${current[0].title}</h2><small>${tally(all)} of ${all.length} done</small></div>
+ <progress value="${tally(all)}" max="${all.length}"></progress>
+ ${current.map(u=>{
+ const [video,title,url,article]=studySources[u.source]
+ const prereqs=missing(u)
+ const link=(href,label,name)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(href)+'"><span>'+label+'</span>'+esc(name)+' ↗</a>'
+ return `<article><label><input type="checkbox" ${studied(u)?'checked':''} onchange="studyChange('${u.id}',this.checked)"><span>${esc(u.name)}</span></label>
+ <div class="sMeta">${u.id} ${studied(u)?' · Completed '+esc(db.study[u.id]):prereqs.length?' · Suggested first: '+prereqs.join(', '):''}
+ ${btn('＋ Log study',"studyLog('"+u.id+"')",'link')}</div>
+ <div class="sLinks">${link('https://www.youtube.com/watch?v='+video,'▶ Watch',title)}${link(url,'Read',article)}</div></article>`
+ }).join('')}
+ <details><summary>Study and review routine</summary><p>Start with five diagnostic questions. At 90% or higher, move to implementation. Below 75%, revisit the prerequisites. Use Log study to capture a derivation, code or experiment, time spent and a review date. Check off the unit after explaining and testing it independently.</p>
+ <p>Daily plan for 9 hours · 1h revision, 1.5h models, 1.5h systems, 2h ontology, 2h tuning and 1h research. Use approved or synthetic data. Keep private material out of notes.</p></details>`
+}
+
+</script>
+<script>
+if(location.hash==='#learning')page=4
+window.addEventListener('hashchange',()=>{if(location.hash==='#learning')go(4)})
 render()
 </script></body></html>
