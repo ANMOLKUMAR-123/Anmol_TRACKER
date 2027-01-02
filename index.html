@@ -52,6 +52,11 @@ main{margin:0;padding:14px 2vw 40px}#view{max-width:1570px}aside{display:none;pa
 .sMeta{flex-wrap:wrap}
 }
 
+#study .studyLibrary summary{margin:3px 0 5px 30px;font-size:14px;color:#236449}
+.studyLibrary .sLinks a{display:block;margin-top:6px}
+.studyLibrary .sLinks>div:first-child a span{color:#aa4018}
+.studyLibrary .sLinks>div:last-child a span{color:#236449}
+.studyLibrary .sLinks a:focus-visible{outline:2px solid #236449}
 </style></head><body><aside id="nav"></aside><div id="shade" onclick="menu()"></div><main><div id="view"></div></main><dialog id="modal"></dialog>
 <script>
 const $=id=>document.getElementById(id), esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -2079,6 +2084,1669 @@ const curriculum = [
   }
 ]
 
+
+// Related lessons use stable unit IDs. Resource IDs are shared across topics.
+const additionalVideos=[
+ [
+  "H2T5T0_ruaw",
+  "Jaspinder Singh | AI ML Foundations · Lecture 2:  Numpy2.0 Broadcasting, Numerical Stability, Softmax Stability, Pairwise distances"
+ ],
+ [
+  "LyGKycYT2v0",
+  "3Blue1Brown · Dot products and duality | Chapter 9, Essence of linear algebra"
+ ],
+ [
+  "fNB_8jtDPoM",
+  "Prof. · Multivariate Calculus I Jacobian and Hessian Matrix | Solved Examples | Prof. (Dr.) S.K. Paikray"
+ ],
+ [
+  "PFDu9oVAE-g",
+  "3Blue1Brown · Eigenvectors and eigenvalues | Chapter 14, Essence of linear algebra"
+ ],
+ [
+  "foqd-kI3lw0",
+  "Beyond Tokens · Building Softmax From Scratch (With Numerical Stability) | Machine leaning Basics Series"
+ ],
+ [
+  "kPGTx4wcm_w",
+  "Sebastian Raschka · Developing an LLM: Building, Training, Finetuning"
+ ],
+ [
+  "P7NE4WF8j-Q",
+  "Harvard University · Lecture 4: Conditional Probability | Statistics 110"
+ ],
+ [
+  "qtaqvPAeEJY",
+  "StatQuest with Josh Starmer · Covariance, Clearly Explained!!!"
+ ],
+ [
+  "tXE23653JrU",
+  "Jia-Bin Huang · Fantastic KL Divergence and How to (Actually) Compute It"
+ ],
+ [
+  "vjYsR4hYoEU",
+  "Pantelis Sopasakis · MAP Estimation"
+ ],
+ [
+  "0oc49DyA3hU",
+  "StatQuest with Josh Starmer · Hypothesis Testing and The Null Hypothesis, Clearly Explained!!!"
+ ],
+ [
+  "nWfCp7ZN6H8",
+  "Center for AI Safety · Interpretable Uncertainty"
+ ],
+ [
+  "MyWwxEHC5zE",
+  "Sebastian Raschka · Intro to Deep Learning -- L11 Common Optimization Algorithms [Stat453, SS20]"
+ ],
+ [
+  "oWZbcq_figk",
+  "DataMListic · AdamW - L2 Regularization vs Weight Decay"
+ ],
+ [
+  "kV1ru-Inzl4",
+  "Stanford Online · Stanford EE364A Convex Optimization I Stephen Boyd I 2023 I Lecture 1"
+ ],
+ [
+  "Lqauh9dJzNc",
+  "IIT Madras - B.S. Degree Programme · L41: Learning rate schemes explained with warmup & cosine annealing"
+ ],
+ [
+  "Dta_zntkiuo",
+  "Developers Hutt · Exploding Gradient Problem | Gradient Clipping | Quickly Explained"
+ ],
+ [
+  "bD05uGo_sVI",
+  "Corey Schafer · Python Tutorial: Generators - How to use them and the benefits you receive"
+ ],
+ [
+  "pQt8yQuPOGo",
+  "NeuralNine · Advanced NumPy Course - Vectorization, Masking, Broadcasting & More"
+ ],
+ [
+  "D6xkbGLQesk",
+  "CS Dojo · Introduction to Big O Notation and Time Complexity (Data Structures & Algorithms #7)"
+ ],
+ [
+  "ZLpBmej_9UQ",
+  "Nicholas Day · C++ Stack, Heap, Memory Management & Destructors"
+ ],
+ [
+  "IEEhzQoKtQU",
+  "Corey Schafer · Python Threading Tutorial: Run Code Concurrently Using the Threading Module"
+ ],
+ [
+  "BZzb_Wpag_M",
+  "NeuralNine · Optimize Your Python Programs: Code Profiling with cProfile"
+ ],
+ [
+  "Q81RR3yKn30",
+  "StatQuest with Josh Starmer · Regularization Part 1: Ridge (L2) Regression"
+ ],
+ [
+  "3CC4N4z3GJc",
+  "StatQuest with Josh Starmer · Gradient Boost Part 1 (of 4): Regression Main Ideas"
+ ],
+ [
+  "4b5d3muPQmA",
+  "StatQuest with Josh Starmer · StatQuest: K-means clustering"
+ ],
+ [
+  "fSytzGwwBVw",
+  "StatQuest with Josh Starmer · Machine Learning Fundamentals: Cross Validation"
+ ],
+ [
+  "NyNqzDKcKG4",
+  "DeepFindr · Recommender Systems using Graph Neural Networks"
+ ],
+ [
+  "Ngkphc6MtJU",
+  "Mehdi Hosseini Moghadam · Machine Learning #25: Data leakage – Too good to be true #machinelearning #python"
+ ],
+ [
+  "Ilg3gGewQ5U",
+  "3Blue1Brown · Backpropagation, intuitively | Deep Learning Chapter 3"
+ ],
+ [
+  "G3W-LT79LSI",
+  "Vizuara · Lecture 20: Layer Normalization in the LLM Architecture"
+ ],
+ [
+  "py5byOOHZM8",
+  "Computerphile · CNN: Convolutional Neural Networks Explained - Computerphile"
+ ],
+ [
+  "UqJauYELn6c",
+  "Deepia · Contrastive Learning with SimCLR | Deep Learning Animated"
+ ],
+ [
+  "V_xro1bcAuA",
+  "freeCodeCamp.org · PyTorch for Deep Learning & Machine Learning – Full Course"
+ ],
+ [
+  "VMj-3S1tku0",
+  "Andrej Karpathy · The spelled-out intro to neural networks and backpropagation: building micrograd"
+ ],
+ [
+  "B5GHmm3KN2A",
+  "Data Umbrella · [53a] Intro to PyTorch Tutorial (Sebastian Raschka)"
+ ],
+ [
+  "5Dw0gUG9uhw",
+  "AMP Tech · PyTorch: Datasets and DataLoaders Explained | Deep Learning"
+ ],
+ [
+  "1SZocGaCAr8",
+  "Aladdin Persson · Pytorch Quick Tip: Reproducible Results and Deterministic Behavior"
+ ],
+ [
+  "T9Ly0T2f7iE",
+  "PyTorch Foundation · Latest Profiler APIs and Best Practices | PyTorch Developer Day 2020"
+ ],
+ [
+  "-Ll8DtpNtvk",
+  "Sebastian Raschka · Build an LLM from Scratch 3: Coding attention mechanisms"
+ ],
+ [
+  "YSAkgEarBGE",
+  "Sebastian Raschka · Build an LLM from Scratch 4: Implementing a GPT model from Scratch To Generate Text"
+ ],
+ [
+  "GeoQBNNqIbM",
+  "CampusX · Positional Encoding in Transformers | Deep Learning | CampusX"
+ ],
+ [
+  "kPGTx4wcm_w",
+  "Sebastian Raschka · Developing an LLM: Building, Training, Finetuning"
+ ],
+ [
+  "tk1iBHC--bI",
+  "Maddy Zhang · Grouped query attention explained!"
+ ],
+ [
+  "341Rb8fJxY0",
+  "Sebastian Raschka · Build an LLM from Scratch 2: Working with text data"
+ ],
+ [
+  "qLEBXkHb_w4",
+  "Zachary Huang · Give Me 35 Minutes, I'll Make LLM Pre-training Click Forever"
+ ],
+ [
+  "2LKRIUAGEdc",
+  "Super Data Science: ML & AI Podcast with Jon Krohn · 676: The Chinchilla Scaling Laws — with Jon Krohn (‪@JonKrohnLearns‬)"
+ ],
+ [
+  "qIiU3lyjrhM",
+  "CampusX · Whats is LLM Benchmarking | Benchmark Saturation vs. Contamination | CampusX"
+ ],
+ [
+  "4yNswvhPWCQ",
+  "Sebastian Raschka · Build an LLM from Scratch 7: Instruction Finetuning"
+ ],
+ [
+  "gs-IDg-FoIQ",
+  "Sebastian Raschka · Finetuning Open-Source LLMs"
+ ],
+ [
+  "vjaq03IYgSk",
+  "Paul Hand · Continual Learning and Catastrophic Forgetting"
+ ],
+ [
+  "90FgRYlIMQo",
+  "Mehdi Hosseini Moghadam · RLHF Explained: Reward Models, KL Penalty, PPO for LLMs & Reward Hacking (InstructGPT) #ai #llm"
+ ],
+ [
+  "hvGa5Mba4c8",
+  "DPO and the Bradley–Terry model"
+ ],
+ [
+  "b1GvQcjDwBU",
+  "Udacity · The Bellman Equations - 1"
+ ],
+ [
+  "K2qjAixgLqk",
+  "freeCodeCamp.org · Reinforcement Learning Course: Intro to Advanced Actor Critic Methods"
+ ],
+ [
+  "8jtAzxUwDj0",
+  "Julia Turc · Proximal Policy Optimization (PPO) for LLMs Explained Intuitively"
+ ],
+ [
+  "Kh9mqTzjuEQ",
+  "Sebastian Raschka · Build A Reasoning Model From Scratch 1: Motivation & Code Setup"
+ ],
+ [
+  "Cq6-vz3vMfg",
+  "Justin Bebis - AI CEO ... · AI Alignment, Reward Hacking, Inoculation Prompting, Explained"
+ ],
+ [
+  "LSy37D8-8KA",
+  "DevXOps Tech · How CUDA Actually Works (Thread → Warp → Block → Grid)"
+ ],
+ [
+  "zdzg0m279zA",
+  "Parallel Routines · GPU Memory Coalescing Explained: Warp-Level Optimization, Alignment Rules, and Cache Behavior"
+ ],
+ [
+  "LMU0LrX1f88",
+  "Vuk Rosić · Triton GPU Programming From Scratch - Tutorial"
+ ],
+ [
+  "Iuy_RAvguBM",
+  "NVIDIA Developer · Intro to NVIDIA Nsight Compute | CUDA Developer Tools"
+ ],
+ [
+  "4b6KpFN7Rio",
+  "IBM Technology · The AI Memory Wall: Why LLMs & AI Accelerators Hit a Bottleneck"
+ ],
+ [
+  "-LAtx9Q6DA8",
+  "PyTorch Foundation · Part 3: Multi-GPU training with DDP (code walkthrough)"
+ ],
+ [
+  "U5bJVAo5HnA",
+  "ErrorFixer · NCCL Explained - NVIDIA Collective Communications Library for Multi-GPU AI Training"
+ ],
+ [
+  "OM-DJuwweE0",
+  "Better Stack · How Big Models Fit on Small GPUs (DeepSpeed)"
+ ],
+ [
+  "EUt4ikMEMS0",
+  "hpcgroup · Training LLMs with Megatron-LM"
+ ],
+ [
+  "ldBmHNva_Fw",
+  "PyTorch Foundation · Distributed Checkpoint - Iris Zhang & Chien-Chin Huang, Meta"
+ ],
+ [
+  "i1fIBtdhjIg",
+  "NVIDIA Developer · NVIDIA Developer How To Series: Mixed-Precision Training"
+ ],
+ [
+  "toUSzwR0EV8",
+  "Umar Jamil · Distributed Data Parallel (DDP) with PyTorch: complete tutorial with cloud infrastructure and code"
+ ],
+ [
+  "zy8ChVd_oTM",
+  "Umar Jamil · Flash Attention derived and coded from first principles with Triton (Python)"
+ ],
+ [
+  "oO5e9mFFsk4",
+  "Vuk Rosić · torch.compile From Scratch - Tutorial"
+ ],
+ [
+  "9tvJ_GYJA-o",
+  "AI Engineer · Mastering LLM Inference Optimization From Theory to Cost Effective Deployment: Mark Moyou"
+ ],
+ [
+  "UM-YGZi6jRo",
+  "IIT Madras - B.S. Degree Programme · L9: Teacher forcing & masked attention | autoregressive decoding with masking in transformers"
+ ],
+ [
+  "zfuNMWlOrZI",
+  "Jimi V. · How vLLM keeps the GPU busy: continuous batching #ai #vllm #gpu"
+ ],
+ [
+  "TXzQ7PGpO6w",
+  "Sebastian Raschka · What I Learned From Implementing LLM Architectures From Scratch (And How to Get Started)"
+ ],
+ [
+  "ny3oChJvTDs",
+  "NVIDIA Developer · What is speculative decoding?"
+ ],
+ [
+  "Ahtaha9fEM0",
+  "AI Engineer · Introduction to LLM serving with SGLang - Philip Kiely and Yineng Zhang, Baseten"
+ ],
+ [
+  "M2drGy1L3gU",
+  "Colin J Codesalot · Kubernetes for AI: Pass-Through GPU in a Linux Machine"
+ ],
+ [
+  "7o1jpvapaT0",
+  "freeCodeCamp.org · Building a Vision Transformer Model from Scratch with PyTorch"
+ ],
+ [
+  "sftIkJ8MYL4",
+  "Cyrill Stachniss · Contrastive Learning - 5 Minutes with Cyrill"
+ ],
+ [
+  "q59QMugQyaQ",
+  "Learn Data with Mark · LLaVA: A large multi-modal language model"
+ ],
+ [
+  "DDq_pIfHqLs",
+  "Jia-Bin Huang · How I Understand Flow Matching"
+ ],
+ [
+  "rLNLDA84YpY",
+  "Data Science Gems · OpenAI Whisper: Robust Speech Recognition via Large Scale Weak Supervision"
+ ],
+ [
+  "9izcbNYmP8M",
+  "Google Cloud Tech · How to use Document AI"
+ ],
+ [
+  "TqC1qOfiVcQ",
+  "AI Engineer · Claude Agent SDK [Full Workshop] — Thariq Shihipar, Anthropic"
+ ],
+ [
+  "wBnnA8aIxUs",
+  "Google Cloud Tech · How to build an AI Agent and MCP Server (step-by-step)"
+ ],
+ [
+  "6_BcCthVvb8",
+  "LangChain · Context Engineering for AI Agents with LangChain and Manus"
+ ],
+ [
+  "Dwyx8GomVvQ",
+  "Microsoft Developer · Armchair Architects: Multi-agent Orchestration and Patterns"
+ ],
+ [
+  "wPdoZRbvaF4",
+  "Google Cloud Tech · Why Your AI Agent Fails in Production (And How to Catch It)"
+ ],
+ [
+  "CbbPwy1p6QE",
+  "ChariotSolutions · Ontology-First Knowledge Graphs - Alexandre Bertails"
+ ],
+ [
+  "6h_IdgxdrO0",
+  "The Semantic Owl · SHACL: First Rule • Part 1"
+ ],
+ [
+  "jwJM4Rs_8Kw",
+  "Neo4j · NODES 2024 - Entity Resolved Knowledge Graphs"
+ ],
+ [
+  "xop5tC9T5xM",
+  "Stanford Online · Stanford CS224W: Machine Learning with Graphs | 2021 | Lecture 10.2 - Knowledge Graph Completion"
+ ],
+ [
+  "I9lkQ_eudRA",
+  "bhupen · Reranking for RAG — Full Course | LLM, Cross-Encoder & Rule-Based Reranking Explained"
+ ],
+ [
+  "gv5fRtBk8IM",
+  "Microsoft Developer · GraphRAG in Action with Anisha Latchman, on Mr. Maeda's Cozy AI Kitchen"
+ ],
+ [
+  "lw8HPXJP1VA",
+  "Grad Coach · How To Write A Literature Review In 3 Simple Steps (FREE Template With Examples)"
+ ],
+ [
+  "hLu10AbgHbA",
+  "CoreWeave · Tracking 🤗 HuggingFace Machine Learning Experiments with Weights & Biases"
+ ],
+ [
+  "I1st7eeyo2k",
+  "Jesper Dramsch - Non-hype Machine Learning · Why and how make we ML reproducible - Jesper Dramsch"
+ ],
+ [
+  "1AYxMbYZQ1Y",
+  "Microsoft Research · PhD: How to write a great research paper"
+ ],
+ [
+  "Prl858_AovM",
+  "The Pragmatic Engineer · The revised rules of engineering management with Will Larson"
+ ],
+ [
+  "TYaKMTch98A",
+  "Del Código a la Arquitectura · Trade-offs in Software Architecture | Balancing Needs | From Code to Architecture"
+ ],
+ [
+  "qc2COAZD1nk",
+  "Science Communication Lab · Michael Alley (Penn State) 2: Assertion-Evidence Slides for a Research Talk"
+ ],
+ [
+  "CLhHVYB6dxk",
+  "Code Commute · How To Mentor Software Engineers As A Senior or Tech Lead"
+ ],
+ [
+  "vDXkpJw16os",
+  "Y Combinator · How to Get and Test Startup Ideas - Michael Seibel"
+ ],
+ [
+  "MFSFcPsMsuE",
+  "Marina Wyss - AI & Machine Learning · 4 *Real* Machine Learning Projects That Get You Hired - No More Tutorials!"
+ ],
+ [
+  "1iVtMMS9zrE",
+  "Jigs Dev · Hugging Face Tutorial: How to Use Open Source Ai"
+ ],
+ [
+  "iogrvDu5K0k",
+  "Trelis Research · Synthetic Data Generation and Fine tuning (OpenAI GPT4o or Llama 3)"
+ ],
+ [
+  "OUHWfsrLWzs",
+  "Simplilearn · RAG Evaluation Techniques Explained  | How to Evaluate RAG Systems  | Simplilearn"
+ ],
+ [
+  "CBFy_mobxng",
+  "codeManS · Hugging Face Agents Course | Messages and Special Tokens - Part 4 🧠💻"
+ ],
+ [
+  "OudnE_HOwJA",
+  "Microsoft Reactor · Python + AI: Structured outputs"
+ ],
+ [
+  "Us5ZFp16PaU",
+  "Sam Witteveen · Fine-tuning LLMs with PEFT and LoRA"
+ ],
+ [
+  "8_x62yzSInM",
+  "Rajistics - data science, AI, and machine learning · Evaluating Improvements in AI using Ablations"
+ ],
+ [
+  "uikZs6y0qgI",
+  "Python Simplified · Teach LLM Something New 💡 LoRA Fine Tuning on Custom Data"
+ ],
+ [
+  "Jvn8HRrj0GU",
+  "Red Hat Developer · Speculative decoding vs standard LLM inference: Side-by-side speed benchmark"
+ ]
+]
+const additionalReadings=[
+ [
+  "https://numpy.org/doc/stable/user/basics.broadcasting.html",
+  "Broadcasting"
+ ],
+ [
+  "https://d2l.ai/chapter_preliminaries/linear-algebra.html",
+  "1.3  Linear Algebra – Dive into Deep Learning"
+ ],
+ [
+  "https://d2l.ai/chapter_preliminaries/calculus.html",
+  "1.4  Calculus – Dive into Deep Learning"
+ ],
+ [
+  "https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html",
+  "numpy.linalg.svd"
+ ],
+ [
+  "https://docs.pytorch.org/docs/stable/notes/numerical_accuracy.html",
+  "Numerical accuracy"
+ ],
+ [
+  "https://huggingface.co/docs/transformers/en/model_memory_anatomy",
+  "GPU memory usage · Hugging Face"
+ ],
+ [
+  "https://seeing-theory.brown.edu/bayesian-inference/index.html",
+  "Seeing Theory - Bayesian Inference"
+ ],
+ [
+  "https://numpy.org/doc/stable/reference/generated/numpy.cov.html",
+  "numpy.cov"
+ ],
+ [
+  "https://classic.d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html",
+  "18.11. Information Theory — Dive into Deep Learning 0.17.6 documentation"
+ ],
+ [
+  "https://www.deeplearningbook.org/contents/ml.html",
+  "Machine learning basics"
+ ],
+ [
+  "https://www.itl.nist.gov/div898/handbook/eda/section3/eda35a.htm",
+  "1.3.5.10. Levene Test for Equality of Variances"
+ ],
+ [
+  "https://arxiv.org/abs/1706.04599",
+  "On Calibration of Modern Neural Networks"
+ ],
+ [
+  "https://d2l.ai/chapter_optimization/sgd.html",
+  "9.2  Stochastic and Minibatch Gradient Descent – Dive into Deep Learning"
+ ],
+ [
+  "https://arxiv.org/abs/1711.05101",
+  "Decoupled Weight Decay Regularization"
+ ],
+ [
+  "https://web.stanford.edu/~boyd/cvxbook/",
+  "Convex Optimization – Boyd and Vandenberghe"
+ ],
+ [
+  "https://docs.pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.CosineAnnealingLR.html",
+  "Cosine annealing"
+ ],
+ [
+  "https://docs.pytorch.org/docs/stable/generated/torch.nn.utils.clip_grad_norm_.html",
+  "Clipping gradient norms"
+ ],
+ [
+  "https://docs.python.org/3/howto/functional.html",
+  "Functional programming guide"
+ ],
+ [
+  "https://numpy.org/doc/stable/dev/internals.html",
+  "Internal organization of NumPy arrays"
+ ],
+ [
+  "https://www.cs.cornell.edu/courses/cs312/2007sp/lectures/lec17.html",
+  "Lecture 17: Hash tables, hash functions, and amortized analysis"
+ ],
+ [
+  "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines",
+  "C++ Core Guidelines"
+ ],
+ [
+  "https://docs.python.org/3/library/asyncio.html",
+  "asyncio"
+ ],
+ [
+  "https://docs.python.org/3/library/profile.html",
+  "profile"
+ ],
+ [
+  "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html",
+  "Ridge"
+ ],
+ [
+  "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.StackingClassifier.html",
+  "StackingClassifier"
+ ],
+ [
+  "https://scikit-learn.org/stable/modules/clustering.html",
+  "2.3. Clustering"
+ ],
+ [
+  "https://scikit-learn.org/stable/modules/cross_validation.html",
+  "3.1. Cross-validation: evaluating estimator performance"
+ ],
+ [
+  "https://arxiv.org/abs/1609.02907",
+  "Semi-Supervised Classification with Graph Convolutional Networks"
+ ],
+ [
+  "https://scikit-learn.org/stable/common_pitfalls.html",
+  "12. Common pitfalls and recommended practices"
+ ],
+ [
+  "https://cs231n.github.io/optimization-2/",
+  "CS231n Deep Learning for Computer Vision"
+ ],
+ [
+  "https://arxiv.org/abs/1512.03385",
+  "Deep Residual Learning for Image Recognition"
+ ],
+ [
+  "https://d2l.ai/chapter_convolutional-neural-networks/conv-layer.html",
+  "6.2  Convolutions for Images – Dive into Deep Learning"
+ ],
+ [
+  "https://arxiv.org/abs/2002.05709",
+  "A Simple Framework for Contrastive Learning of Visual Representations"
+ ],
+ [
+  "https://docs.pytorch.org/docs/stable/tensor_view.html",
+  "Tensor views"
+ ],
+ [
+  "https://docs.pytorch.org/docs/stable/notes/extending.html",
+  "Extending autograd"
+ ],
+ [
+  "https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html",
+  "Optimizing Model Parameters"
+ ],
+ [
+  "https://docs.pytorch.org/docs/stable/data.html",
+  "Data loading and batching"
+ ],
+ [
+  "https://docs.pytorch.org/docs/stable/notes/randomness.html",
+  "Reproducibility"
+ ],
+ [
+  "https://docs.pytorch.org/tutorials/recipes/recipes/tuning_guide.html",
+  "Performance Tuning Guide"
+ ],
+ [
+  "https://sebastianraschka.com/blog/2023/self-attention-from-scratch.html",
+  "Coding Self-Attention From Scratch | Sebastian Raschka, PhD"
+ ],
+ [
+  "https://arxiv.org/abs/1706.03762",
+  "Attention Is All You Need"
+ ],
+ [
+  "https://arxiv.org/abs/2108.12409",
+  "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation"
+ ],
+ [
+  "https://arxiv.org/abs/1810.04805",
+  "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
+ ],
+ [
+  "https://arxiv.org/abs/2305.13245",
+  "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints"
+ ],
+ [
+  "https://arxiv.org/abs/1808.06226",
+  "SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processi"
+ ],
+ [
+  "https://arxiv.org/abs/2107.06499",
+  "Deduplicating Training Data Makes Language Models Better"
+ ],
+ [
+  "https://arxiv.org/abs/2001.08361",
+  "Scaling Laws for Neural Language Models"
+ ],
+ [
+  "https://github.com/EleutherAI/lm-evaluation-harness",
+  "GitHub - EleutherAI/lm-evaluation-harness: A framework for few-shot evaluation of language models. · GitHub"
+ ],
+ [
+  "https://sebastianraschka.com/faq/docs/pretraining-vs-finetuning-vs-instruction-finetuning.html",
+  "Sebastian Raschka · Pretraining vs. finetuning vs. instruction finetuning"
+ ],
+ [
+  "https://arxiv.org/abs/2106.09685",
+  "LoRA: Low-Rank Adaptation of Large Language Models"
+ ],
+ [
+  "https://arxiv.org/abs/1612.00796",
+  "Overcoming catastrophic forgetting in neural networks"
+ ],
+ [
+  "https://huggingface.co/blog/rlhf",
+  "Illustrating Reinforcement Learning from Human Feedback (RLHF)"
+ ],
+ [
+  "https://arxiv.org/abs/2305.18290",
+  "Direct Preference Optimization: Your Language Model is Secretly a Reward Model"
+ ],
+ [
+  "https://arxiv.org/abs/1312.5602",
+  "Playing Atari with Deep Reinforcement Learning"
+ ],
+ [
+  "https://spinningup.openai.com/en/latest/algorithms/vpg.html",
+  "Vanilla Policy Gradient"
+ ],
+ [
+  "https://arxiv.org/abs/1707.06347",
+  "Proximal Policy Optimization Algorithms"
+ ],
+ [
+  "https://arxiv.org/abs/2305.20050",
+  "Let's Verify Step by Step"
+ ],
+ [
+  "https://arxiv.org/abs/1606.06565",
+  "Concrete Problems in AI Safety"
+ ],
+ [
+  "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html",
+  "CUDA Best Practices Guide"
+ ],
+ [
+  "https://developer.nvidia.com/blog/how-access-global-memory-efficiently-cuda-c-kernels/",
+  "How to Access Global Memory Efficiently in CUDA C/C++ Kernels | NVIDIA Technical Blog"
+ ],
+ [
+  "https://triton-lang.org/main/getting-started/tutorials/01-vector-add.html",
+  "Vector Addition"
+ ],
+ [
+  "https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html",
+  "2. Profiling Guide"
+ ],
+ [
+  "https://developer.nvidia.com/blog/accelerating-hpc-applications-with-nsight-compute-roofline-analysis/",
+  "Accelerating HPC Applications with NVIDIA Nsight Compute Roofline Analysis"
+ ],
+ [
+  "https://docs.pytorch.org/docs/stable/notes/ddp.html",
+  "DistributedDataParallel design"
+ ],
+ [
+  "https://docs.pytorch.org/docs/stable/distributed.html",
+  "Distributed communication"
+ ],
+ [
+  "https://arxiv.org/abs/1910.02054",
+  "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models"
+ ],
+ [
+  "https://arxiv.org/abs/2104.04473",
+  "Efficient Large-Scale Language Model Training on GPU Clusters Using Megatron-LM"
+ ],
+ [
+  "https://docs.pytorch.org/docs/stable/distributed.checkpoint.html",
+  "Distributed checkpoints"
+ ],
+ [
+  "https://arxiv.org/abs/1710.03740",
+  "Mixed Precision Training"
+ ],
+ [
+  "https://pytorch.org/blog/activation-checkpointing-techniques/",
+  "Current and New Activation Checkpointing Techniques in PyTorch - PyTorch"
+ ],
+ [
+  "https://arxiv.org/abs/2307.08691",
+  "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning"
+ ],
+ [
+  "https://docs.pytorch.org/docs/stable/torch.compiler.html",
+  "PyTorch compiler"
+ ],
+ [
+  "https://huggingface.co/docs/transformers/main/continuous_batching",
+  "Continuous batching · Hugging Face"
+ ],
+ [
+  "https://huggingface.co/docs/transformers/en/kv_cache",
+  "Cache strategies · Hugging Face"
+ ],
+ [
+  "https://huggingface.co/docs/transformers/main/continuous_batching",
+  "Continuous batching · Hugging Face"
+ ],
+ [
+  "https://arxiv.org/abs/2305.14314",
+  "QLoRA: Efficient Finetuning of Quantized LLMs"
+ ],
+ [
+  "https://huggingface.co/blog/assisted-generation",
+  "Assisted Generation: a new direction toward low-latency text generation"
+ ],
+ [
+  "https://arxiv.org/abs/2312.07104",
+  "SGLang: Efficient Execution of Structured Language Model Programs"
+ ],
+ [
+  "https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/",
+  "Schedule GPUs | Kubernetes"
+ ],
+ [
+  "https://d2l.ai/chapter_attention-mechanisms-and-transformers/vision-transformer.html",
+  "11.5  Vision Transformer (ViT) – Dive into Deep Learning"
+ ],
+ [
+  "https://openai.com/index/clip/",
+  "CLIP: Connecting text and images | OpenAI"
+ ],
+ [
+  "https://arxiv.org/abs/2304.08485",
+  "Visual Instruction Tuning"
+ ],
+ [
+  "https://arxiv.org/abs/2210.02747",
+  "Flow Matching for Generative Modeling"
+ ],
+ [
+  "https://huggingface.co/blog/fine-tune-whisper",
+  "Fine-Tune Whisper For Multilingual ASR with 🤗 Transformers"
+ ],
+ [
+  "https://arxiv.org/abs/2111.15664",
+  "OCR-free Document Understanding Transformer"
+ ],
+ [
+  "https://anthropic.com/engineering/building-effective-agents",
+  "Building effective AI agents \\ Anthropic"
+ ],
+ [
+  "https://modelcontextprotocol.io/docs/learn/server-concepts",
+  "Understanding MCP servers - Model Context Protocol"
+ ],
+ [
+  "https://anthropic.com/engineering/advanced-tool-use",
+  "Introducing advanced tool use for Claude \\ Anthropic"
+ ],
+ [
+  "https://langchain-ai.github.io/langgraph/concepts/multi_agent/",
+  "Multi-agent systems"
+ ],
+ [
+  "https://anthropic.com/engineering/building-effective-agents",
+  "Building effective AI agents \\ Anthropic"
+ ],
+ [
+  "https://www.w3.org/TR/owl2-primer/",
+  "OWL 2 Web Ontology Language Primer (Second Edition)"
+ ],
+ [
+  "https://www.w3.org/TR/shacl/",
+  "Shapes Constraint Language (SHACL)"
+ ],
+ [
+  "https://neo4j.com/blog/developer/entity-resolved-knowledge-graphs/",
+  "Entity resolved knowledge graphs: A tutorial"
+ ],
+ [
+  "https://www.w3.org/TR/prov-o/",
+  "PROV-O: The PROV Ontology"
+ ],
+ [
+  "https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html",
+  "Retrieve & Re-Rank"
+ ],
+ [
+  "https://arxiv.org/abs/2404.16130",
+  "From Local to Global: A Graph RAG Approach to Query-Focused Summarization"
+ ],
+ [
+  "https://guides.library.cornell.edu/ilrlitreview",
+  "LibGuides: Conducting a Literature Review: Home"
+ ],
+ [
+  "https://docs.wandb.ai/guides/track/",
+  "Experiments overview - CoreWeave Docs"
+ ],
+ [
+  "https://www.cs.mcgill.ca/~jpineau/ReproducibilityChecklist.pdf",
+  "ReproducibilityChecklist-v2.0"
+ ],
+ [
+  "https://neurips.cc/public/guides/PaperChecklist",
+  "PaperInformation / PaperChecklist"
+ ],
+ [
+  "https://staffeng.com/guides/",
+  "Staff Engineer: Leadership beyond the management track"
+ ],
+ [
+  "https://adr.github.io/",
+  "Home - Architectural Decision Records"
+ ],
+ [
+  "https://speaking.io/",
+  "Tips for Public Speaking – speaking.io"
+ ],
+ [
+  "https://staffeng.com/guides/what-do-staff-engineers-actually-do/",
+  "What do Staff engineers actually do?"
+ ],
+ [
+  "https://www.paulgraham.com/startupideas.html",
+  "How to Get Startup Ideas"
+ ],
+ [
+  "https://docs.github.com/en/account-and-profile/tutorials/using-your-github-profile-to-enhance-your-resume",
+  "Using your GitHub profile to enhance your resume - GitHub Docs"
+ ],
+ [
+  "https://huggingface.co/docs/hub/model-cards",
+  "Model Cards · Hugging Face"
+ ],
+ [
+  "https://arxiv.org/abs/2304.12244",
+  "WizardLM: Empowering large pre-trained language models to follow complex instructions"
+ ],
+ [
+  "https://arxiv.org/abs/2309.15217",
+  "Ragas: Automated Evaluation of Retrieval Augmented Generation"
+ ],
+ [
+  "https://huggingface.co/docs/datasets/en/process",
+  "Process · Hugging Face"
+ ],
+ [
+  "https://json-schema.org/understanding-json-schema/",
+  "JSON Schema reference"
+ ],
+ [
+  "https://huggingface.co/docs/transformers/en/peft",
+  "Parameter-efficient fine-tuning · Hugging Face"
+ ],
+ [
+  "https://arxiv.org/abs/2108.02497",
+  "How to avoid machine learning pitfalls: a guide for academic researchers"
+ ],
+ [
+  "https://huggingface.co/docs/peft/en/developer_guides/model_merging",
+  "Model merging · Hugging Face"
+ ],
+ [
+  "https://docs.vllm.ai/en/latest/cli/bench/serve/",
+  "serve - vLLM"
+ ],
+ [
+  "https://sebastianraschka.com/faq/docs/lora-vs-full-finetuning.html",
+  "Sebastian Raschka · LoRA vs. Full Finetuning of Language Models"
+ ],
+ [
+  "https://www.sebastianraschka.com/faq/docs/base-vs-instruct-vs-reasoning-model.html",
+  "Sebastian Raschka · Base, Instruct, and Reasoning Models Compared"
+ ],
+ [
+  "https://sebastianraschka.com/faq/docs/rlhf-vs-dpo.html",
+  "Sebastian Raschka · How is RLHF different from DPO at a high level?"
+ ],
+ [
+  "https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison",
+  "Sebastian Raschka · The Big LLM Architecture Comparison"
+ ],
+ [
+  "https://sebastianraschka.com/faq/docs/why-llm-evaluation-harder-than-classification.html",
+  "Sebastian Raschka · Why LLM evaluation is harder"
+ ]
+]
+const relatedLessons={
+ "M01.01": [
+  18
+ ],
+ "M01.02": [
+  0
+ ],
+ "M01.03": [
+  29
+ ],
+ "M01.04": [
+  1
+ ],
+ "M01.05": [
+  16
+ ],
+ "M01.06": [
+  38
+ ],
+ "M02.01": [
+  9
+ ],
+ "M02.02": [
+  6
+ ],
+ "M02.03": [
+  39
+ ],
+ "M02.04": [
+  6
+ ],
+ "M02.05": [
+  7
+ ],
+ "M02.06": [
+  28
+ ],
+ "M03.01": [
+  13
+ ],
+ "M03.02": [
+  12
+ ],
+ "M03.03": [
+  12
+ ],
+ "M03.04": [
+  13
+ ],
+ "M03.05": [
+  30
+ ],
+ "M03.06": [
+  68
+ ],
+ "M04.01": [
+  21
+ ],
+ "M04.02": [
+  33
+ ],
+ "M04.03": [
+  20
+ ],
+ "M04.04": [
+  19
+ ],
+ "M04.05": [
+  17
+ ],
+ "M04.06": [
+  38
+ ],
+ "M05.01": [
+  26
+ ],
+ "M05.02": [
+  26
+ ],
+ "M05.03": [
+  1
+ ],
+ "M05.04": [
+  10
+ ],
+ "M05.05": [
+  31
+ ],
+ "M05.06": [
+  11
+ ],
+ "M06.01": [
+  34
+ ],
+ "M06.02": [
+  16
+ ],
+ "M06.03": [
+  27
+ ],
+ "M06.04": [
+  42
+ ],
+ "M06.05": [
+  80
+ ],
+ "M06.06": [
+  26
+ ],
+ "M07.01": [
+  18
+ ],
+ "M07.02": [
+  29
+ ],
+ "M07.03": [
+  34
+ ],
+ "M07.04": [
+  35
+ ],
+ "M07.05": [
+  69
+ ],
+ "M07.06": [
+  71
+ ],
+ "M08.01": [
+  40,
+  41
+ ],
+ "M08.02": [
+  39,
+  42
+ ],
+ "M08.03": [
+  39
+ ],
+ "M08.04": [
+  40,
+  39
+ ],
+ "M08.05": [
+  42,
+  66
+ ],
+ "M08.06": [
+  40,
+  42
+ ],
+ "M09.01": [
+  40
+ ],
+ "M09.02": [
+  47
+ ],
+ "M09.03": [
+  44,
+  48
+ ],
+ "M09.04": [
+  5
+ ],
+ "M09.05": [
+  37
+ ],
+ "M09.06": [
+  112
+ ],
+ "M10.01": [
+  109,
+  111
+ ],
+ "M10.02": [
+  75,
+  111
+ ],
+ "M10.03": [
+  48
+ ],
+ "M10.04": [
+  52
+ ],
+ "M10.05": [
+  51,
+  55
+ ],
+ "M10.06": [
+  57
+ ],
+ "M11.01": [
+  54
+ ],
+ "M11.02": [
+  53
+ ],
+ "M11.03": [
+  54,
+  56
+ ],
+ "M11.04": [
+  55
+ ],
+ "M11.05": [
+  47
+ ],
+ "M11.06": [
+  56
+ ],
+ "M12.01": [
+  59
+ ],
+ "M12.02": [
+  58
+ ],
+ "M12.03": [
+  60
+ ],
+ "M12.04": [
+  59
+ ],
+ "M12.05": [
+  62
+ ],
+ "M12.06": [
+  58
+ ],
+ "M13.01": [
+  64
+ ],
+ "M13.02": [
+  63
+ ],
+ "M13.03": [
+  64
+ ],
+ "M13.04": [
+  43,
+  64
+ ],
+ "M13.05": [
+  64,
+  65
+ ],
+ "M13.06": [
+  63
+ ],
+ "M14.01": [
+  16
+ ],
+ "M14.02": [
+  68
+ ],
+ "M14.03": [
+  60,
+  39
+ ],
+ "M14.04": [
+  60
+ ],
+ "M14.05": [
+  114
+ ],
+ "M14.06": [
+  46
+ ],
+ "M15.01": [
+  72
+ ],
+ "M15.02": [
+  73,
+  72
+ ],
+ "M15.03": [
+  49
+ ],
+ "M15.04": [
+  72
+ ],
+ "M15.05": [
+  74
+ ],
+ "M15.06": [
+  77
+ ],
+ "M16.01": [
+  39
+ ],
+ "M16.02": [
+  32
+ ],
+ "M16.03": [
+  80
+ ],
+ "M16.04": [
+  32
+ ],
+ "M16.05": [
+  81
+ ],
+ "M16.06": [
+  81
+ ],
+ "M17.01": [
+  88
+ ],
+ "M17.02": [
+  85
+ ],
+ "M17.03": [
+  86
+ ],
+ "M17.04": [
+  85
+ ],
+ "M17.05": [
+  97
+ ],
+ "M17.06": [
+  108
+ ],
+ "M18.01": [
+  93
+ ],
+ "M18.02": [
+  90
+ ],
+ "M18.03": [
+  90
+ ],
+ "M18.04": [
+  91
+ ],
+ "M18.05": [
+  95
+ ],
+ "M18.06": [
+  94
+ ],
+ "M19.01": [
+  99
+ ],
+ "M19.02": [
+  112
+ ],
+ "M19.03": [
+  47
+ ],
+ "M19.04": [
+  97
+ ],
+ "M19.05": [
+  10
+ ],
+ "M19.06": [
+  102
+ ],
+ "M20.01": [
+  101
+ ],
+ "M20.02": [
+  100
+ ],
+ "M20.03": [
+  99
+ ],
+ "M20.04": [
+  100
+ ],
+ "M20.05": [
+  101
+ ],
+ "M20.06": [
+  100
+ ],
+ "FT01.01": [
+  42
+ ],
+ "FT01.02": [
+  5,
+  43
+ ],
+ "FT01.03": [
+  106
+ ],
+ "FT01.04": [
+  5
+ ],
+ "FT01.05": [
+  73
+ ],
+ "FT02.01": [
+  110
+ ],
+ "FT02.02": [
+  109
+ ],
+ "FT02.03": [
+  107
+ ],
+ "FT02.04": [
+  45
+ ],
+ "FT02.05": [
+  110
+ ],
+ "FT03.01": [
+  108
+ ],
+ "FT03.02": [
+  11
+ ],
+ "FT03.03": [
+  108
+ ],
+ "FT03.04": [
+  47
+ ],
+ "FT03.05": [
+  77
+ ],
+ "FT04.01": [
+  109
+ ],
+ "FT04.02": [
+  48
+ ],
+ "FT04.03": [
+  48,
+  49
+ ],
+ "FT04.04": [
+  13
+ ],
+ "FT04.05": [
+  35
+ ],
+ "FT05.01": [
+  3,
+  111
+ ],
+ "FT05.02": [
+  111
+ ],
+ "FT05.03": [
+  49
+ ],
+ "FT05.04": [
+  49
+ ],
+ "FT05.05": [
+  49,
+  75
+ ],
+ "FT06.01": [
+  45
+ ],
+ "FT06.02": [
+  109
+ ],
+ "FT06.03": [
+  50
+ ],
+ "FT06.04": [
+  48
+ ],
+ "FT06.05": [
+  108
+ ],
+ "FT07.01": [
+  51
+ ],
+ "FT07.02": [
+  51
+ ],
+ "FT07.03": [
+  52
+ ],
+ "FT07.04": [
+  55
+ ],
+ "FT07.05": [
+  47
+ ],
+ "FT08.01": [
+  61
+ ],
+ "FT08.02": [
+  68
+ ],
+ "FT08.03": [
+  38
+ ],
+ "FT08.04": [
+  63
+ ],
+ "FT08.05": [
+  62
+ ],
+ "FT09.01": [
+  49
+ ],
+ "FT09.02": [
+  77
+ ],
+ "FT09.03": [
+  74
+ ],
+ "FT09.04": [
+  94,
+  108
+ ],
+ "FT09.05": [
+  97
+ ],
+ "FT10.01": [
+  106
+ ],
+ "FT10.02": [
+  95
+ ],
+ "FT10.03": [
+  45
+ ],
+ "FT10.04": [
+  112
+ ],
+ "FT10.05": [
+  98
+ ],
+ "O.01": [
+  81
+ ],
+ "O.02": [
+  91
+ ],
+ "O.03": [
+  93
+ ],
+ "O.04": [
+  109
+ ],
+ "O.05": [
+  89
+ ],
+ "O.06": [
+  95
+ ],
+ "O.07": [
+  86
+ ],
+ "O.08": [
+  108
+ ],
+ "E.01": [
+  47
+ ],
+ "E.02": [
+  85
+ ],
+ "E.03": [
+  95
+ ],
+ "E.04": [
+  49
+ ],
+ "E.05": [
+  75
+ ],
+ "E.06": [
+  108
+ ],
+ "E.07": [
+  111
+ ],
+ "E.08": [
+  45
+ ],
+ "E.09": [
+  107
+ ],
+ "E.10": [
+  48
+ ],
+ "E.11": [
+  51
+ ],
+ "E.12": [
+  5
+ ],
+ "E.13": [
+  108
+ ],
+ "E.14": [
+  89
+ ],
+ "E.15": [
+  38
+ ],
+ "E.16": [
+  77
+ ],
+ "Jan.01": [
+  106,
+  90
+ ],
+ "Jan.02": [
+  34,
+  49
+ ],
+ "Jan.03": [
+  92,
+  94
+ ],
+ "Jan.04": [
+  29,
+  110
+ ],
+ "Feb.01": [
+  40,
+  48
+ ],
+ "Feb.02": [
+  49,
+  92
+ ],
+ "Feb.03": [
+  63,
+  45
+ ],
+ "Feb.04": [
+  47,
+  97
+ ],
+ "Mar.01": [
+  68,
+  50
+ ],
+ "Mar.02": [
+  63,
+  94
+ ],
+ "Mar.03": [
+  65,
+  52
+ ],
+ "Mar.04": [
+  56,
+  89
+ ],
+ "Apr.01": [
+  43,
+  46
+ ],
+ "Apr.02": [
+  66,
+  65
+ ],
+ "Apr.03": [
+  70,
+  110
+ ],
+ "Apr.04": [
+  61,
+  64
+ ],
+ "May.01": [
+  77,
+  87
+ ],
+ "May.02": [
+  89,
+  114
+ ],
+ "May.03": [
+  84,
+  47
+ ],
+ "May.04": [
+  98,
+  112
+ ],
+ "Jun.01": [
+  47,
+  97
+ ],
+ "Jun.02": [
+  111,
+  101
+ ],
+ "Jun.03": [
+  10,
+  98
+ ],
+ "Jun.04": [
+  99,
+  105
+ ]
+}
+const featuredReading={39:118,40:118,42:118,43:118,47:119,48:115,49:115,51:117,52:117,55:116,56:116,75:115,106:116,111:115}
+const openLessons=new Set()
+function resourcesFor(u){
+ const i=u.source
+ const sources=[i,...(relatedLessons[u.id]||[])]
+ const unique=entries=>Array.from(new Map(entries).entries()).slice(0,5)
+ const videos=unique(sources.flatMap(n=>[studySources[n].slice(0,2),additionalVideos[n]]))
+ const readings=unique([studySources[i].slice(2),additionalReadings[i],additionalReadings[featuredReading[i]],...sources.slice(1).flatMap(n=>[studySources[n].slice(2),additionalReadings[n]])].filter(Boolean))
+ return {videos,readings}
+}
+function resourcesHTML(u,link){
+ const {videos,readings}=resourcesFor(u)
+ const list=(items,watch)=>'<div>'+items.map(([url,name],i)=>link(watch?'https://www.youtube.com/watch?v='+url:url,(watch?'▶ Watch ':'Read ')+(i+1),name)).join('')+'</div>'
+ return `<details class="studyLibrary" ${openLessons.has(u.id)?'open':''} ontoggle="if(this.isConnected)openLessons[this.open?'add':'delete']('${u.id}')">
+ <summary>${videos.length} videos · ${readings.length} readings${videos.some(v=>v[1].includes('Sebastian Raschka'))?' · Includes Sebastian Raschka':''}</summary>
+ <div class="sLinks">${list(videos,true)}${list(readings,false)}</div></details>`
+}
+
 // Stable identifiers keep progress independent of search and display order.
 const studyGroups=['Foundations','Models','AI systems','Applied AI','Research & leadership','Fine-tuning','Projects','Weekly plan']
 const studyDeps={
@@ -2149,13 +3817,13 @@ function drawStudy(){
  <div class="pair"><h2>${studyModule} · ${current[0].title}</h2><small>${tally(all)} of ${all.length} done</small></div>
  <progress value="${tally(all)}" max="${all.length}"></progress>
  ${current.map(u=>{
- const [video,title,url,article]=studySources[u.source]
+
  const prereqs=missing(u)
  const link=(href,label,name)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(href)+'"><span>'+label+'</span>'+esc(name)+' ↗</a>'
  return `<article><label><input type="checkbox" ${studied(u)?'checked':''} onchange="studyChange('${u.id}',this.checked)"><span>${esc(u.name)}</span></label>
  <div class="sMeta">${u.id} ${studied(u)?' · Completed '+esc(db.study[u.id]):prereqs.length?' · Suggested first: '+prereqs.join(', '):''}
  ${btn('＋ Log study',"studyLog('"+u.id+"')",'link')}</div>
- <div class="sLinks">${link('https://www.youtube.com/watch?v='+video,'▶ Watch',title)}${link(url,'Read',article)}</div></article>`
+ ${resourcesHTML(u,link)}</article>`
  }).join('')}
  <details><summary>Study and review routine</summary><p>Start with five diagnostic questions. At 90% or higher, move to implementation. Below 75%, revisit the prerequisites. Use Log study to capture a derivation, code or experiment, time spent and a review date. Check off the unit after explaining and testing it independently.</p>
  <p>Daily plan for 9 hours · 1h revision, 1.5h models, 1.5h systems, 2h ontology, 2h tuning and 1h research. Use approved or synthetic data. Keep private material out of notes.</p></details>`
